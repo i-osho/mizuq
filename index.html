@@ -3,196 +3,413 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>mizuq — Local-first personal finance for Android</title>
-  <meta name="description" content="mizuq is a fully local, privacy-first personal finance and expense tracker for Android with encrypted on-device storage and an optional read-only Gmail addon.">
+  <title>mizuq — private local ledger for android</title>
+  <meta name="description" content="mizuq is a local-only, encrypted personal finance tracker for Android. Zero cloud, zero ads, optional read-only Gmail addon.">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#F6F0DC" media="(prefers-color-scheme: light)">
   <style>
     :root {
       --bg: #F6F0DC;
+      --bg-alt: #EFE8D0;
       --surface: #FAF5E4;
-      --card: #ECE4CB;
-      --text: #231F18;
-      --muted: #665C47;
-      --border: #D6CAA8;
-      --accent: #231F18;
-      --accent-fg: #FAF5E4;
-      --ok: #1F6A3B;
-      --radius: 16px;
-      --max: 980px;
+      --ink: #1F1B15;
+      --muted: #655B46;
+      --line: rgba(31, 27, 21, 0.14);
+      --line-strong: rgba(31, 27, 21, 0.28);
+      --glass: rgba(255, 252, 242, 0.54);
+      --glass-rim: rgba(255, 255, 255, 0.85);
+      --income: #1F6A3B;
+      --expense: #A6302B;
+      --watermark: rgba(31, 27, 21, 0.045);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max: 1120px;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #000000;
-        --surface: #0A0A0C;
-        --card: #16161A;
-        --text: #FFFFFF;
-        --muted: #A1A1AA;
-        --border: #27272A;
-        --accent: #FFFFFF;
-        --accent-fg: #000000;
-        --ok: #4ADE80;
+        --bg: #050506;
+        --bg-alt: #0C0D10;
+        --surface: #111216;
+        --ink: #F5F5F4;
+        --muted: #9898A1;
+        --line: rgba(255, 255, 255, 0.11);
+        --line-strong: rgba(255, 255, 255, 0.26);
+        --glass: rgba(22, 24, 30, 0.42);
+        --glass-rim: rgba(255, 255, 255, 0.34);
+        --income: #4ADE80;
+        --expense: #F87171;
+        --watermark: rgba(255, 255, 255, 0.032);
       }
     }
     html[data-theme="paper"] {
       --bg: #F6F0DC;
+      --bg-alt: #EFE8D0;
       --surface: #FAF5E4;
-      --card: #ECE4CB;
-      --text: #231F18;
-      --muted: #665C47;
-      --border: #D6CAA8;
-      --accent: #231F18;
-      --accent-fg: #FAF5E4;
-      --ok: #1F6A3B;
+      --ink: #1F1B15;
+      --muted: #655B46;
+      --line: rgba(31, 27, 21, 0.14);
+      --line-strong: rgba(31, 27, 21, 0.28);
+      --glass: rgba(255, 252, 242, 0.54);
+      --glass-rim: rgba(255, 255, 255, 0.85);
+      --income: #1F6A3B;
+      --expense: #A6302B;
+      --watermark: rgba(31, 27, 21, 0.045);
     }
     html[data-theme="dark"] {
-      --bg: #000000;
-      --surface: #0A0A0C;
-      --card: #16161A;
-      --text: #FFFFFF;
-      --muted: #A1A1AA;
-      --border: #27272A;
-      --accent: #FFFFFF;
-      --accent-fg: #000000;
-      --ok: #4ADE80;
+      --bg: #050506;
+      --bg-alt: #0C0D10;
+      --surface: #111216;
+      --ink: #F5F5F4;
+      --muted: #9898A1;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.26);
+      --glass: rgba(22, 24, 30, 0.42);
+      --glass-rim: rgba(255, 255, 255, 0.34);
+      --income: #4ADE80;
+      --expense: #F87171;
+      --watermark: rgba(255, 255, 255, 0.032);
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      font: 15.5px/1.62 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+
+    /* Water-ripple View Transition for theme switch */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: rippleReveal 620ms var(--ease) both;
+    }
+    @keyframes rippleReveal {
+      from { clip-path: circle(0px at var(--rx, 90%) var(--ry, 32px)); }
+      to   { clip-path: circle(150vmax at var(--rx, 90%) var(--ry, 32px)); }
+    }
+
+    /* Subtle top progress hairline */
+    .scroll-line {
+      position: fixed; top: 0; left: 0; right: 0; height: 1.5px; z-index: 40;
+      background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Header */
     header {
-      position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
     .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 16px;
+      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
-      text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.02em;
+      text-decoration: none; font-size: 16px; font-weight: 600; letter-spacing: -0.02em;
     }
-    .brand svg { width: 28px; height: 28px; fill: currentColor; }
-    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
-    nav a { text-decoration: none; }
-    nav a:hover { color: var(--text); }
+    .brand svg { width: 24px; height: 24px; fill: currentColor; }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13.5px; color: var(--muted); }
+    .nav-links a {
+      text-decoration: none; position: relative; padding: 4px 0; transition: color 220ms var(--ease);
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: var(--ink); transform: scaleX(0); transform-origin: 0 50%;
+      transition: transform 280ms var(--ease);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { transform: scaleX(1); }
     .theme-btn {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: transparent; color: var(--ink); border: 1px solid var(--line-strong);
+      border-radius: 999px; padding: 5px 12px; font-size: 12.5px; cursor: pointer;
+      transition: background 220ms var(--ease), border-color 220ms var(--ease), transform 180ms var(--ease);
     }
-    .theme-btn:hover { background: var(--card); }
+    .theme-btn:hover { background: var(--bg-alt); }
+    .theme-btn:active { transform: scale(0.95); }
+    .theme-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--ink); }
+
+    /* Hero */
     .hero {
-      padding: 72px 0 48px;
-      text-align: center;
-    }
-    .mark {
-      width: 84px; height: 84px; fill: currentColor; margin-bottom: 20px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(36px, 6vw, 56px);
-      line-height: 1.08;
-      letter-spacing: -0.04em;
-      font-weight: 700;
-    }
-    .lead {
-      max-width: 640px; margin: 0 auto 28px;
-      font-size: clamp(16px, 2.2vw, 19px); color: var(--muted);
-    }
-    .cta-row {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
-      text-decoration: none; border: 1px solid var(--border);
-    }
-    .btn-primary {
-      background: var(--accent); color: var(--accent-fg); border-color: var(--accent);
-    }
-    .btn-ghost { background: var(--surface); color: var(--text); }
-    .btn-ghost:hover { background: var(--card); }
-    section { padding: 40px 0; }
-    h2 {
-      font-size: 24px; letter-spacing: -0.025em; margin: 0 0 8px;
-    }
-    .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
-    .screens {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
-    }
-    .phone-frame {
-      aspect-ratio: 9 / 19.5;
-      border-radius: 30px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      padding: 16px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; gap: 8px;
       position: relative;
+      padding: clamp(56px, 9vw, 112px) 0 clamp(64px, 8vw, 96px);
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(40px, 6vw, 80px); align-items: center;
     }
-    .phone-notch {
-      position: absolute; top: 12px; width: 64px; height: 6px;
-      border-radius: 999px; background: var(--border);
+    .watermark {
+      position: absolute; top: -18px; right: -4%; z-index: 0;
+      width: clamp(320px, 46vw, 620px); height: auto;
+      fill: var(--watermark); pointer-events: none; user-select: none;
+      transform: translate3d(0, var(--wy, 0px), 0);
+      will-change: transform;
     }
-    .phone-pill {
-      position: absolute; bottom: 14px; width: 58%; height: 26px;
-      border-radius: 999px; border: 1px solid var(--border);
-      background: color-mix(in srgb, var(--card) 70%, transparent);
+    .hero-copy { position: relative; z-index: 1; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 24px;
     }
-    .phone-label { font-weight: 600; font-size: 15px; }
-    .phone-note { font-size: 12px; color: var(--muted); max-width: 180px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    .kicker-rule { width: 28px; height: 1px; background: var(--line-strong); }
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(42px, 6.2vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      font-weight: 600;
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px;
+    h1 em {
+      font-style: normal;
+      font-weight: 300;
+      color: var(--muted);
     }
-    .card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.01em; }
-    .card p { margin: 0; font-size: 14px; color: var(--muted); }
-    .compliance {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px;
+    .hero-lead {
+      max-width: 470px; margin: 0 0 34px;
+      font-size: clamp(15.5px, 1.6vw, 17.5px);
+      color: var(--muted); line-height: 1.65;
     }
-    .compliance ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
-    .compliance li { margin-bottom: 8px; }
-    .compliance strong { color: var(--text); }
-    .badge {
-      display: inline-block; font-size: 12px; font-weight: 600;
-      color: var(--ok); border: 1px solid var(--border); background: var(--card);
-      border-radius: 999px; padding: 3px 10px; margin-bottom: 12px;
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+    .cta-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--ink); color: var(--bg);
+      padding: 13px 24px; border-radius: 999px;
+      text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: transform 240ms var(--ease), opacity 240ms var(--ease);
     }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.9em; background: var(--card); padding: 1px 6px; border-radius: 6px;
+    .cta-primary:hover { transform: translateY(-1px); opacity: 0.9; }
+    .cta-text {
+      font-size: 14px; text-decoration: none; color: var(--ink);
+      border-bottom: 1px solid var(--line-strong); padding-bottom: 2px;
+      transition: border-color 220ms var(--ease), opacity 220ms var(--ease);
     }
+    .cta-text:hover { border-color: var(--ink); opacity: 0.8; }
+
+    /* Hero enter animation */
+    .enter {
+      opacity: 0; transform: translate3d(0, 18px, 0);
+      animation: fadeUp 780ms var(--ease) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Interactive Phone Mockup with live scrolling glass pill */
+    .stage {
+      position: relative; z-index: 1; display: flex; justify-content: center;
+      perspective: 1200px;
+    }
+    .phone-rig {
+      position: relative; width: 292px;
+      transform: rotateY(var(--tx, -4deg)) rotateX(var(--ty, 2deg));
+      transition: transform 320ms var(--ease);
+      transform-style: preserve-3d;
+    }
+    .ripple-ring {
+      position: absolute; inset: -34px; border-radius: 62px;
+      border: 1px solid var(--line); pointer-events: none;
+      animation: pulseRing 6.5s var(--ease) infinite;
+    }
+    .ripple-ring.r2 { inset: -64px; border-radius: 82px; animation-delay: 2.1s; }
+    @keyframes pulseRing {
+      0%   { opacity: 0; transform: scale(0.92); }
+      28%  { opacity: 0.55; }
+      100% { opacity: 0; transform: scale(1.06); }
+    }
+    .phone {
+      position: relative; width: 100%; height: 590px;
+      border-radius: 42px;
+      background: var(--bg);
+      border: 1.5px solid var(--line-strong);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .phone-top {
+      position: relative; z-index: 2;
+      padding: 18px 22px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--muted);
+    }
+    .phone-sign { width: 18px; height: 18px; fill: var(--ink); }
+    .phone-scroll-mask {
+      position: relative; height: calc(100% - 48px); overflow: hidden;
+    }
+    .phone-feed {
+      padding: 6px 18px 24px;
+      animation: gentleDrift 18s ease-in-out infinite alternate;
+    }
+    @keyframes gentleDrift {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -138px, 0); }
+    }
+    .mock-total-label { font-size: 11px; color: var(--muted); }
+    .mock-total { font-size: 30px; font-weight: 600; letter-spacing: -0.03em; margin: 2px 0 14px; }
+    .mock-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .mock-card-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
+    .mock-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; font-size: 11px; }
+    .mock-metrics span { color: var(--muted); display: block; margin-bottom: 2px; }
+    .mock-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 2px; border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+    }
+    .mock-row small { display: block; font-size: 10.5px; color: var(--muted); }
+    .inc { color: var(--income); font-weight: 600; }
+    .exp { color: var(--expense); font-weight: 600; }
+    .mock-pill {
+      position: absolute; left: 22px; right: 22px; bottom: 18px; height: 48px; z-index: 4;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(5px) saturate(1.35);
+      -webkit-backdrop-filter: blur(5px) saturate(1.35);
+      border: 1px solid var(--glass-rim);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--glass-rim);
+      display: flex; align-items: center; justify-content: space-around; padding: 0 10px;
+    }
+    .mock-nav-dot {
+      width: 34px; height: 30px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mock-nav-dot.active { background: color-mix(in srgb, var(--ink) 14%, transparent); }
+    .mock-nav-dot svg { width: 15px; height: 15px; stroke: var(--ink); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.72; }
+    .mock-nav-dot.active svg { opacity: 1; }
+    .mock-caption {
+      position: absolute; left: 0; right: 0; bottom: -34px;
+      text-align: center; font-size: 11.5px; color: var(--muted); letter-spacing: 0.04em;
+    }
+
+    /* Section chrome */
+    section { padding: clamp(56px, 8vw, 96px) 0; border-top: 1px solid var(--line); }
+    .sec-head {
+      display: grid; grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px 48px; align-items: start; margin-bottom: 42px;
+    }
+    .sec-label {
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); padding-top: 6px;
+    }
+    h2 {
+      margin: 0; font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.1; letter-spacing: -0.035em; font-weight: 600;
+      max-width: 640px;
+    }
+
+    /* Editorial hairline ledger (replaces cookie-cutter cards) */
+    .ledger { border-top: 1px solid var(--line); }
+    .ledger-row {
+      display: grid; grid-template-columns: 56px 240px minmax(0, 1fr);
+      gap: 12px 32px; padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+      transition: padding-left 280ms var(--ease), background 280ms var(--ease);
+    }
+    .ledger-row:hover { padding-left: 10px; }
+    .ledger-idx { font-size: 12px; color: var(--muted); }
+    .ledger-title { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+    .ledger-desc { font-size: 14.5px; color: var(--muted); margin: 0; max-width: 560px; }
+    .ledger-desc code {
+      font-size: 0.88em; background: var(--bg-alt);
+      padding: 1px 6px; border-radius: 5px; color: var(--ink);
+    }
+
+    /* Screenshot placeholders — staggered gallery */
+    .gallery {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 3vw, 32px); align-items: start;
+    }
+    .slot {
+      border-radius: 26px; border: 1px dashed var(--line-strong);
+      background: var(--bg-alt);
+      aspect-ratio: 9 / 18.5; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 340ms var(--ease), border-color 280ms var(--ease);
+    }
+    .slot:nth-child(2) { margin-top: 32px; }
+    .slot:nth-child(3) { margin-top: 14px; }
+    .slot:hover { transform: translateY(-6px); border-color: var(--ink); }
+    .slot-top { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+    .slot-mid { font-size: 13px; color: var(--muted); text-align: center; }
+    .slot-mid strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; font-weight: 600; }
+    .slot-bot { height: 22px; width: 52%; margin: 0 auto; border-radius: 999px; border: 1px solid var(--line); }
+
+    /* Compliance / Gmail API section */
+    .policy-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 56px;
+    }
+    .policy-block h3 {
+      margin: 0 0 10px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .policy-block p, .policy-block li { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
+    .policy-block ul { margin: 0; padding-left: 18px; }
+    .policy-block strong { color: var(--ink); font-weight: 600; }
+    .policy-block a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+    .policy-block a:hover { text-decoration-color: var(--ink); }
+    .scope-tag {
+      display: inline-block; margin-bottom: 14px;
+      font-size: 11.5px; color: var(--ink);
+      border: 1px solid var(--line-strong); padding: 4px 10px; border-radius: 6px;
+      background: var(--surface);
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0; transform: translate3d(0, 20px, 0);
+      transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
+
     footer {
-      border-top: 1px solid var(--border); margin-top: 32px;
-      padding: 28px 0 40px; font-size: 14px; color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding: 36px 0 48px; font-size: 13.5px; color: var(--muted);
     }
-    .footer-inner {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    .foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a { text-decoration: none; }
-    .footer-links a:hover { color: var(--text); }
-    @media (max-width: 780px) {
-      .screens, .grid { grid-template-columns: 1fr; }
-      .phone-frame { max-width: 280px; margin: 0 auto; width: 100%; }
-      nav a.hide-sm { display: none; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .foot-links a { text-decoration: none; transition: color 200ms var(--ease); }
+    .foot-links a:hover { color: var(--ink); }
+
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding-top: 44px; }
+      .stage { margin-top: 28px; }
+      .sec-head { grid-template-columns: 1fr; gap: 10px; }
+      .ledger-row { grid-template-columns: 40px minmax(0, 1fr); gap: 4px 16px; }
+      .ledger-desc { grid-column: 2; }
+      .gallery { grid-template-columns: 1fr; max-width: 290px; margin: 0 auto; }
+      .slot:nth-child(2), .slot:nth-child(3) { margin-top: 0; }
+      .policy-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hide-sm { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .enter, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+      .phone-feed, .ripple-ring { animation: none !important; }
+      .watermark { transform: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-line" id="scrollLine"></div>
+
   <header>
     <div class="wrap nav">
       <a class="brand" href="/">
@@ -201,139 +418,273 @@
         </svg>
         <span>mizuq</span>
       </a>
-      <nav>
-        <a class="hide-sm" href="#features">Features</a>
-        <a class="hide-sm" href="#screenshots">Screenshots</a>
+      <div class="nav-links">
+        <a class="hide-sm" href="#ledger">Architecture</a>
+        <a class="hide-sm" href="#screens">Screens</a>
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/tos">Terms</a>
-        <button class="theme-btn" type="button" id="themeToggle" aria-label="Toggle theme">Theme</button>
-      </nav>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme">
+          <span class="theme-dot"></span>
+          <span id="themeLabel">Paper</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <svg class="mark" viewBox="0 0 16933.32 16933.32" role="img" aria-label="mizuq logo">
+    <div class="hero">
+      <svg class="watermark" id="watermark" viewBox="0 0 16933.32 16933.32" aria-hidden="true">
         <path d="M7926.15 2435.46l1338.07 566.87 -514.13 413.07c-35.16,790.97 32.96,1461.11 204.34,2010.4 173.57,549.29 448.22,1219.42 823.93,2010.4 1340.27,-1100.78 2249.89,-2045.56 2731.07,-2836.53l874.47 929.4c-342.76,32.95 -773.4,239.49 -1287.54,617.4 -549.29,377.91 -1287.53,894.24 -2214.73,1546.8 1340.26,2577.27 2849.71,4141.64 4532.74,4690.93l0 206.54c-652.56,35.15 -1048.05,239.49 -1184.27,619.6 -2093.9,-1546.8 -3587.96,-4055.96 -4480.01,-7527.47l0 7217.67c32.96,859.09 -377.91,1390.8 -1237,1597.33 35.15,-481.18 -496.56,-859.09 -1595.14,-1133.73l0 -206.54c788.78,68.12 1329.28,103.27 1621.5,103.27 292.23,0 437.24,-206.53 437.24,-619.6l0 -8298.67c0,-652.56 -17.58,-1287.54 -50.54,-1907.14zm-5303.94 11029.75l-103.27 -153.8c1715.99,-1715.99 2900.25,-3913.15 3552.81,-6591.48l-1597.33 0c-446.03,0 -856.9,50.53 -1234.81,153.8l-463.6 -463.6 3243.01 0 463.6 -617.41 927.2 823.94 -514.13 257.07c-859.09,3056.25 -2282.85,5253.41 -4273.48,6591.48z"/>
       </svg>
-      <h1>mizuq</h1>
-      <p class="lead">
-        A fully local, privacy-first personal finance tracker for Android.
-        Track bank accounts, cash, wallets, UPI, and credit card billing cycles on your device — with zero cloud servers, zero accounts, and zero ads.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/i-osho/mizuq">View on GitHub</a>
-        <a class="btn btn-ghost" href="/privacy-policy">Privacy Policy</a>
-        <a class="btn btn-ghost" href="/tos">Terms of Service</a>
-      </div>
-    </section>
 
-    <section id="screenshots">
-      <h2>Screenshots</h2>
-      <p class="sub">Preview placeholders — real captures will be inserted once the interface is finalized.</p>
-      <div class="screens">
-        <div class="phone-frame" aria-label="Home screen screenshot placeholder">
-          <div class="phone-notch"></div>
-          <div class="phone-label">Home</div>
-          <div class="phone-note">Balance overview, accounts carousel, recent transactions, and floating navigation.</div>
-          <div class="phone-pill"></div>
+      <div class="hero-copy">
+        <div class="kicker enter" style="--d: 40ms">
+          <span class="kicker-rule"></span>
+          <span class="mono">android · local only · apache-2.0</span>
         </div>
-        <div class="phone-frame" aria-label="Accounts and credit cards screenshot placeholder">
-          <div class="phone-notch"></div>
-          <div class="phone-label">Accounts &amp; Credit Cards</div>
-          <div class="phone-note">Billing cycle tracking, due reminders, and transfer-based repayments.</div>
-          <div class="phone-pill"></div>
-        </div>
-        <div class="phone-frame" aria-label="Themes and Glass UI screenshot placeholder">
-          <div class="phone-notch"></div>
-          <div class="phone-label">Paper, Dark &amp; Glass UI</div>
-          <div class="phone-note">Minimal monochrome Paper and Dark themes with opt-in liquid glass refraction.</div>
-          <div class="phone-pill"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <h2>Built to stay on your phone</h2>
-      <p class="sub">No cloud sync, no telemetry, no analytics. Your financial ledger is encrypted locally.</p>
-      <div class="grid">
-        <div class="card">
-          <h3>Zero-network core app</h3>
-          <p><code>com.mizuq.app</code> declares no <code>INTERNET</code> permission. Parsing, categorization, deduplication, and statistics run strictly offline.</p>
-        </div>
-        <div class="card">
-          <h3>Encrypted at rest</h3>
-          <p>Room database encrypted with SQLCipher using a 256-bit key wrapped inside the Android Keystore, with Android Auto Backup disabled.</p>
-        </div>
-        <div class="card">
-          <h3>Credit card cycles</h3>
-          <p>Track custom billing cycle dates, view resettable cycle spend without losing history, get due reminders, and repay via transfers.</p>
-        </div>
-        <div class="card">
-          <h3>Bank &amp; UPI SMS capture</h3>
-          <p>Linear-time RE2/J templates parse allowlisted bank alerts in memory. Raw SMS bodies are never stored — only structured fields and a hash.</p>
-        </div>
-        <div class="card">
-          <h3>Optional read-only Gmail addon</h3>
-          <p>A separate companion APK requests only <code>gmail.readonly</code> for allowlisted bank/merchant alerts. No send, modify, or delete access.</p>
-        </div>
-        <div class="card">
-          <h3>Encrypted backups</h3>
-          <p>Move phones with passphrase-encrypted <code>.mizuqbak</code> files under your control. Unencrypted CSV exports require a 10-second confirmation warning.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="google-api">
-      <div class="compliance">
-        <span class="badge">Google API &amp; Limited Use Compliance</span>
-        <h2>App Purpose &amp; Gmail API Disclosure</h2>
-        <p class="sub" style="margin-bottom: 10px;">
-          mizuq is a personal expense-tracking Android application. Its optional companion addon (<code>com.mizuq.addon.gmail</code>) connects directly from the user's device to the Gmail REST API solely to read bank and merchant transaction alert emails and import structured expense/income entries into the user's own local ledger.
+        <h1 class="enter" style="--d: 120ms">
+          your ledger,<br><em>never leaves</em><br>your phone.
+        </h1>
+        <p class="hero-lead enter" style="--d: 210ms">
+          mizuq is a quiet personal finance tracker built for everyday banking and UPI in India.
+          Encrypted with SQLCipher and Android Keystore, with zero cloud servers, zero accounts, and an optional read-only Gmail addon.
         </p>
-        <ul>
-          <li><strong>Single read-only scope:</strong> <code>https://www.googleapis.com/auth/gmail.readonly</code> only — no sending, composing, modifying, or deleting email.</li>
-          <li><strong>Local processing only:</strong> Emails are filtered to allowlisted financial senders, parsed in memory on-device, and immediately discarded. Raw emails, subjects, and OAuth tokens are never stored or sent to any developer server.</li>
-          <li><strong>No AI, no image generation, no NCII:</strong> mizuq does <strong>not</strong> use Google APIs or any third-party service for AI/ML model training, image generation, media manipulation, or AI-generated non-consensual intimate imagery (NCII).</li>
-          <li><strong>Limited Use:</strong> Use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
-          <li><strong>Policies &amp; control:</strong> Read our full <a href="/privacy-policy">Privacy Policy</a> and <a href="/tos">Terms of Service</a>. Access can be revoked anytime in mizuq Settings or at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-        </ul>
+        <div class="actions enter" style="--d: 300ms">
+          <a class="cta-primary" href="https://github.com/i-osho/mizuq">View source on GitHub →</a>
+          <a class="cta-text" href="/privacy-policy">Privacy Policy</a>
+          <a class="cta-text" href="/tos">Terms</a>
+        </div>
+      </div>
+
+      <div class="stage enter" style="--d: 260ms">
+        <div class="phone-rig" id="phoneRig">
+          <div class="ripple-ring"></div>
+          <div class="ripple-ring r2"></div>
+          <div class="phone" aria-label="Interactive motion preview of mizuq ledger">
+            <div class="phone-top">
+              <span class="mono tnum">9:41</span>
+              <svg class="phone-sign" viewBox="0 0 16933.32 16933.32" aria-hidden="true">
+                <path d="M7926.15 2435.46l1338.07 566.87 -514.13 413.07c-35.16,790.97 32.96,1461.11 204.34,2010.4 173.57,549.29 448.22,1219.42 823.93,2010.4 1340.27,-1100.78 2249.89,-2045.56 2731.07,-2836.53l874.47 929.4c-342.76,32.95 -773.4,239.49 -1287.54,617.4 -549.29,377.91 -1287.53,894.24 -2214.73,1546.8 1340.26,2577.27 2849.71,4141.64 4532.74,4690.93l0 206.54c-652.56,35.15 -1048.05,239.49 -1184.27,619.6 -2093.9,-1546.8 -3587.96,-4055.96 -4480.01,-7527.47l0 7217.67c32.96,859.09 -377.91,1390.8 -1237,1597.33 35.15,-481.18 -496.56,-859.09 -1595.14,-1133.73l0 -206.54c788.78,68.12 1329.28,103.27 1621.5,103.27 292.23,0 437.24,-206.53 437.24,-619.6l0 -8298.67c0,-652.56 -17.58,-1287.54 -50.54,-1907.14zm-5303.94 11029.75l-103.27 -153.8c1715.99,-1715.99 2900.25,-3913.15 3552.81,-6591.48l-1597.33 0c-446.03,0 -856.9,50.53 -1234.81,153.8l-463.6 -463.6 3243.01 0 463.6 -617.41 927.2 823.94 -514.13 257.07c-859.09,3056.25 -2282.85,5253.41 -4273.48,6591.48z"/>
+              </svg>
+              <span class="mono" style="font-size:10px">offline</span>
+            </div>
+            <div class="phone-scroll-mask">
+              <div class="phone-feed">
+                <div class="mock-total-label">Net balance</div>
+                <div class="mock-total tnum">₹42,180.00</div>
+                <div class="mock-card">
+                  <div class="mock-card-row"><strong>This month</strong><span class="mono" style="color:var(--muted);font-size:10px">sample</span></div>
+                  <div class="mock-metrics tnum">
+                    <div><span>Income</span><strong class="inc">₹58,000</strong></div>
+                    <div><span>Expense</span><strong class="exp">₹15,820</strong></div>
+                    <div><span>Net</span><strong>₹42,180</strong></div>
+                  </div>
+                </div>
+                <div class="mock-row tnum"><div>Morning Coffee<small>Card · SMS</small></div><span class="exp">-₹180.00</span></div>
+                <div class="mock-row tnum"><div>Metro Pass<small>UPI · SMS</small></div><span class="exp">-₹500.00</span></div>
+                <div class="mock-row tnum"><div>Grocery Store<small>Bank · SMS</small></div><span class="exp">-₹1,420.00</span></div>
+                <div class="mock-row tnum"><div>Salary Credit<small>Bank · SMS</small></div><span class="inc">+₹58,000.00</span></div>
+                <div class="mock-row tnum"><div>Bookshop<small>Cash · Manual</small></div><span class="exp">-₹640.00</span></div>
+                <div class="mock-row tnum"><div>Cloud Storage<small>Card · Email</small></div><span class="exp">-₹130.00</span></div>
+                <div class="mock-row tnum"><div>Dinner Split<small>UPI · SMS</small></div><span class="exp">-₹890.00</span></div>
+                <div class="mock-row tnum"><div>Refund<small>Card · SMS</small></div><span class="inc">+₹499.00</span></div>
+              </div>
+            </div>
+            <div class="mock-pill" aria-hidden="true">
+              <div class="mock-nav-dot active"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5"/></svg></div>
+              <div class="mock-nav-dot"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12"/><path d="M3 11h18M15 15h3"/></svg></div>
+              <div class="mock-nav-dot"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></div>
+              <div class="mock-nav-dot"><svg viewBox="0 0 24 24"><path d="M5 19v-6M12 19V6M19 19v-9"/></svg></div>
+              <div class="mock-nav-dot"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M9 5.5v5M15 13.5v5"/></svg></div>
+            </div>
+          </div>
+          <div class="mock-caption mono">sample data · motion preview</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="ledger">
+      <div class="sec-head reveal">
+        <div class="sec-label mono">01 — architecture</div>
+        <h2>Quiet software engineered like a ledger book.</h2>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row reveal">
+          <span class="ledger-idx mono">01</span>
+          <div class="ledger-title">Zero-network core</div>
+          <p class="ledger-desc"><code>com.mizuq.app</code> ships with no <code>INTERNET</code> permission. Parsing, categorization, deduplication, and statistics run strictly on-device.</p>
+        </div>
+        <div class="ledger-row reveal">
+          <span class="ledger-idx mono">02</span>
+          <div class="ledger-title">Encrypted at rest</div>
+          <p class="ledger-desc">Room database protected with SQLCipher and a 256-bit key wrapped inside Android Keystore. System cloud backups and device transfers are disabled.</p>
+        </div>
+        <div class="ledger-row reveal">
+          <span class="ledger-idx mono">03</span>
+          <div class="ledger-title">Bank &amp; UPI SMS parsing</div>
+          <p class="ledger-desc">Allowlisted sender headers are matched with linear-time RE2/J templates in memory. Raw SMS bodies are discarded immediately; only structured fields and a hash remain.</p>
+        </div>
+        <div class="ledger-row reveal">
+          <span class="ledger-idx mono">04</span>
+          <div class="ledger-title">Credit card billing cycles</div>
+          <p class="ledger-desc">Set custom cycle start dates (e.g. 21st to 20th), reset displayed cycle spend without deleting history, track due reminders, and repay via transfers with zero double-counting.</p>
+        </div>
+        <div class="ledger-row reveal">
+          <span class="ledger-idx mono">05</span>
+          <div class="ledger-title">Optional Gmail addon</div>
+          <p class="ledger-desc">Install <code>com.mizuq.addon.gmail</code> separately if you want email alerts. Read-only scope only, allowlisted financial senders, SPF/DKIM/DMARC verification, zero token persistence.</p>
+        </div>
+        <div class="ledger-row reveal">
+          <span class="ledger-idx mono">06</span>
+          <div class="ledger-title">Paper, Dark &amp; Glass UI</div>
+          <p class="ledger-desc">Warm parchment paper and deep obsidian themes with matching launcher icons, water-ripple theme transitions, and an opt-in optical refraction navbar on Android 13+.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="sec-head reveal">
+        <div class="sec-label mono">02 — screenshots</div>
+        <h2>Real captures drop in once the UI settles.</h2>
+      </div>
+      <div class="gallery">
+        <div class="slot reveal">
+          <span class="slot-top mono">01 / home</span>
+          <div class="slot-mid"><strong>Home &amp; Cashflow</strong>Placeholder for finalized screenshot</div>
+          <div class="slot-bot"></div>
+        </div>
+        <div class="slot reveal">
+          <span class="slot-top mono">02 / cards</span>
+          <div class="slot-mid"><strong>Accounts &amp; Cycles</strong>Placeholder for finalized screenshot</div>
+          <div class="slot-bot"></div>
+        </div>
+        <div class="slot reveal">
+          <span class="slot-top mono">03 / glass</span>
+          <div class="slot-mid"><strong>Paper &amp; Glass UI</strong>Placeholder for finalized screenshot</div>
+          <div class="slot-bot"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compliance">
+      <div class="sec-head reveal">
+        <div class="sec-label mono">03 — google api</div>
+        <h2>Built for read-only utility, nothing else.</h2>
+      </div>
+      <div class="policy-grid reveal">
+        <div class="policy-block">
+          <span class="scope-tag mono">https://www.googleapis.com/auth/gmail.readonly</span>
+          <h3>Application purpose</h3>
+          <p>mizuq is a personal expense-tracking Android app. Its optional companion addon (<code>com.mizuq.addon.gmail</code>) reads bank, card, and merchant transaction notification emails strictly to extract structured expense/income entries into the user's own encrypted local ledger. No backend server receives Gmail data.</p>
+          <p><strong>No AI, no image generation, no NCII:</strong> mizuq does not use Google APIs or any other service for AI/ML model training, image generation, media manipulation, or AI-generated non-consensual intimate imagery (NCII).</p>
+        </div>
+        <div class="policy-block">
+          <h3>Limited Use &amp; user control</h3>
+          <ul>
+            <li>Adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the <strong>Limited Use</strong> requirements.</li>
+            <li>No send, compose, modify, or delete permissions requested.</li>
+            <li>Raw email bodies, subjects, and OAuth tokens are never stored or logged.</li>
+            <li>Disconnect anytime in mizuq Settings or revoke at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+            <li>Read the full <a href="/privacy-policy">Privacy Policy</a> and <a href="/tos">Terms of Service</a>.</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap footer-inner">
-      <div>© 2026 mizuq contributors · Apache License 2.0</div>
-      <div class="footer-links">
+    <div class="wrap foot">
+      <span class="mono" style="font-size:12.5px">© 2026 mizuq · Apache-2.0</span>
+      <div class="foot-links">
         <a href="/privacy-policy">Privacy Policy</a>
         <a href="/tos">Terms of Service</a>
         <a href="https://github.com/i-osho/mizuq">GitHub</a>
-        <a href="https://github.com/i-osho/mizuq/issues">Support / Issues</a>
+        <a href="https://github.com/i-osho/mizuq/issues">Issues</a>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
-      var btn = document.getElementById("themeToggle");
       var root = document.documentElement;
+      var btn = document.getElementById("themeBtn");
+      var label = document.getElementById("themeLabel");
       var saved = null;
       try { saved = localStorage.getItem("mizuq-theme"); } catch (e) {}
       if (saved === "paper" || saved === "dark") root.setAttribute("data-theme", saved);
-      function label() {
+
+      function isDarkNow() {
         var cur = root.getAttribute("data-theme");
-        btn.textContent = cur === "paper" ? "Dark" : cur === "dark" ? "Paper" : "Theme";
+        if (cur === "dark") return true;
+        if (cur === "paper") return false;
+        return window.matchMedia("(prefers-color-scheme: dark)").matches;
       }
-      label();
+      function syncLabel() {
+        label.textContent = isDarkNow() ? "Paper" : "Dark";
+      }
+      syncLabel();
+
       btn.addEventListener("click", function () {
-        var isDark = root.getAttribute("data-theme") === "dark" ||
-          (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        var next = isDark ? "paper" : "dark";
-        root.setAttribute("data-theme", next);
-        try { localStorage.setItem("mizuq-theme", next); } catch (e) {}
-        label();
+        var rect = btn.getBoundingClientRect();
+        root.style.setProperty("--rx", (rect.left + rect.width / 2) + "px");
+        root.style.setProperty("--ry", (rect.top + rect.height / 2) + "px");
+        var next = isDarkNow() ? "paper" : "dark";
+        var apply = function () {
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("mizuq-theme", next); } catch (e) {}
+          syncLabel();
+        };
+        if (document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.startViewTransition(apply);
+        } else {
+          apply();
+        }
       });
+
+      // Scroll progress hairline + subtle watermark parallax
+      var scrollLine = document.getElementById("scrollLine");
+      var watermark = document.getElementById("watermark");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+        scrollLine.style.transform = "scaleX(" + p + ")";
+        if (!reduced && watermark) {
+          watermark.style.setProperty("--wy", (window.scrollY * 0.14).toFixed(1) + "px");
+        }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // Gentle cursor tilt on preview phone
+      var rig = document.getElementById("phoneRig");
+      if (!reduced && rig && window.matchMedia("(pointer: fine)").matches) {
+        window.addEventListener("pointermove", function (e) {
+          var nx = (e.clientX / window.innerWidth) * 2 - 1;
+          var ny = (e.clientY / window.innerHeight) * 2 - 1;
+          rig.style.setProperty("--tx", (nx * 6 - 3).toFixed(2) + "deg");
+          rig.style.setProperty("--ty", (-ny * 4 + 1.5).toFixed(2) + "deg");
+        }, { passive: true });
+      }
+
+      // Scroll reveal observer
+      var items = document.querySelectorAll(".reveal");
+      if (!reduced && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        items.forEach(function (el, idx) {
+          el.style.transitionDelay = (idx % 3) * 65 + "ms";
+          io.observe(el);
+        });
+      } else {
+        items.forEach(function (el) { el.classList.add("in"); });
+      }
     })();
   </script>
 </body>
