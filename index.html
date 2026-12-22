@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mizuq — Local-first personal finance for Android</title>
+  <meta name="description" content="mizuq is a fully local, privacy-first personal finance and expense tracker for Android with encrypted on-device storage and an optional read-only Gmail addon.">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F6F0DC" media="(prefers-color-scheme: light)">
+  <style>
+    :root {
+      --bg: #F6F0DC;
+      --surface: #FAF5E4;
+      --card: #ECE4CB;
+      --text: #231F18;
+      --muted: #665C47;
+      --border: #D6CAA8;
+      --accent: #231F18;
+      --accent-fg: #FAF5E4;
+      --ok: #1F6A3B;
+      --radius: 16px;
+      --max: 980px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --surface: #0A0A0C;
+        --card: #16161A;
+        --text: #FFFFFF;
+        --muted: #A1A1AA;
+        --border: #27272A;
+        --accent: #FFFFFF;
+        --accent-fg: #000000;
+        --ok: #4ADE80;
+      }
+    }
+    html[data-theme="paper"] {
+      --bg: #F6F0DC;
+      --surface: #FAF5E4;
+      --card: #ECE4CB;
+      --text: #231F18;
+      --muted: #665C47;
+      --border: #D6CAA8;
+      --accent: #231F18;
+      --accent-fg: #FAF5E4;
+      --ok: #1F6A3B;
+    }
+    html[data-theme="dark"] {
+      --bg: #000000;
+      --surface: #0A0A0C;
+      --card: #16161A;
+      --text: #FFFFFF;
+      --muted: #A1A1AA;
+      --border: #27272A;
+      --accent: #FFFFFF;
+      --accent-fg: #000000;
+      --ok: #4ADE80;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.02em;
+    }
+    .brand svg { width: 28px; height: 28px; fill: currentColor; }
+    nav { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    nav a { text-decoration: none; }
+    nav a:hover { color: var(--text); }
+    .theme-btn {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer;
+    }
+    .theme-btn:hover { background: var(--card); }
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+    .mark {
+      width: 84px; height: 84px; fill: currentColor; margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+    .lead {
+      max-width: 640px; margin: 0 auto 28px;
+      font-size: clamp(16px, 2.2vw, 19px); color: var(--muted);
+    }
+    .cta-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid var(--border);
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-fg); border-color: var(--accent);
+    }
+    .btn-ghost { background: var(--surface); color: var(--text); }
+    .btn-ghost:hover { background: var(--card); }
+    section { padding: 40px 0; }
+    h2 {
+      font-size: 24px; letter-spacing: -0.025em; margin: 0 0 8px;
+    }
+    .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+    .screens {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+    }
+    .phone-frame {
+      aspect-ratio: 9 / 19.5;
+      border-radius: 30px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 8px;
+      position: relative;
+    }
+    .phone-notch {
+      position: absolute; top: 12px; width: 64px; height: 6px;
+      border-radius: 999px; background: var(--border);
+    }
+    .phone-pill {
+      position: absolute; bottom: 14px; width: 58%; height: 26px;
+      border-radius: 999px; border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--card) 70%, transparent);
+    }
+    .phone-label { font-weight: 600; font-size: 15px; }
+    .phone-note { font-size: 12px; color: var(--muted); max-width: 180px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; letter-spacing: -0.01em; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .compliance {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .compliance ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .compliance li { margin-bottom: 8px; }
+    .compliance strong { color: var(--text); }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      color: var(--ok); border: 1px solid var(--border); background: var(--card);
+      border-radius: 999px; padding: 3px 10px; margin-bottom: 12px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em; background: var(--card); padding: 1px 6px; border-radius: 6px;
+    }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 32px;
+      padding: 28px 0 40px; font-size: 14px; color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--text); }
+    @media (max-width: 780px) {
+      .screens, .grid { grid-template-columns: 1fr; }
+      .phone-frame { max-width: 280px; margin: 0 auto; width: 100%; }
+      nav a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 16933.32 16933.32" aria-hidden="true">
+          <path d="M7926.15 2435.46l1338.07 566.87 -514.13 413.07c-35.16,790.97 32.96,1461.11 204.34,2010.4 173.57,549.29 448.22,1219.42 823.93,2010.4 1340.27,-1100.78 2249.89,-2045.56 2731.07,-2836.53l874.47 929.4c-342.76,32.95 -773.4,239.49 -1287.54,617.4 -549.29,377.91 -1287.53,894.24 -2214.73,1546.8 1340.26,2577.27 2849.71,4141.64 4532.74,4690.93l0 206.54c-652.56,35.15 -1048.05,239.49 -1184.27,619.6 -2093.9,-1546.8 -3587.96,-4055.96 -4480.01,-7527.47l0 7217.67c32.96,859.09 -377.91,1390.8 -1237,1597.33 35.15,-481.18 -496.56,-859.09 -1595.14,-1133.73l0 -206.54c788.78,68.12 1329.28,103.27 1621.5,103.27 292.23,0 437.24,-206.53 437.24,-619.6l0 -8298.67c0,-652.56 -17.58,-1287.54 -50.54,-1907.14zm-5303.94 11029.75l-103.27 -153.8c1715.99,-1715.99 2900.25,-3913.15 3552.81,-6591.48l-1597.33 0c-446.03,0 -856.9,50.53 -1234.81,153.8l-463.6 -463.6 3243.01 0 463.6 -617.41 927.2 823.94 -514.13 257.07c-859.09,3056.25 -2282.85,5253.41 -4273.48,6591.48z"/>
+        </svg>
+        <span>mizuq</span>
+      </a>
+      <nav>
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#screenshots">Screenshots</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="tos.html">Terms</a>
+        <button class="theme-btn" type="button" id="themeToggle" aria-label="Toggle theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <svg class="mark" viewBox="0 0 16933.32 16933.32" role="img" aria-label="mizuq logo">
+        <path d="M7926.15 2435.46l1338.07 566.87 -514.13 413.07c-35.16,790.97 32.96,1461.11 204.34,2010.4 173.57,549.29 448.22,1219.42 823.93,2010.4 1340.27,-1100.78 2249.89,-2045.56 2731.07,-2836.53l874.47 929.4c-342.76,32.95 -773.4,239.49 -1287.54,617.4 -549.29,377.91 -1287.53,894.24 -2214.73,1546.8 1340.26,2577.27 2849.71,4141.64 4532.74,4690.93l0 206.54c-652.56,35.15 -1048.05,239.49 -1184.27,619.6 -2093.9,-1546.8 -3587.96,-4055.96 -4480.01,-7527.47l0 7217.67c32.96,859.09 -377.91,1390.8 -1237,1597.33 35.15,-481.18 -496.56,-859.09 -1595.14,-1133.73l0 -206.54c788.78,68.12 1329.28,103.27 1621.5,103.27 292.23,0 437.24,-206.53 437.24,-619.6l0 -8298.67c0,-652.56 -17.58,-1287.54 -50.54,-1907.14zm-5303.94 11029.75l-103.27 -153.8c1715.99,-1715.99 2900.25,-3913.15 3552.81,-6591.48l-1597.33 0c-446.03,0 -856.9,50.53 -1234.81,153.8l-463.6 -463.6 3243.01 0 463.6 -617.41 927.2 823.94 -514.13 257.07c-859.09,3056.25 -2282.85,5253.41 -4273.48,6591.48z"/>
+      </svg>
+      <h1>mizuq</h1>
+      <p class="lead">
+        A fully local, privacy-first personal finance tracker for Android.
+        Track bank accounts, cash, wallets, UPI, and credit card billing cycles on your device — with zero cloud servers, zero accounts, and zero ads.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/i-osho/mizuq">View on GitHub</a>
+        <a class="btn btn-ghost" href="privacy-policy.html">Privacy Policy</a>
+        <a class="btn btn-ghost" href="tos.html">Terms of Service</a>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2>Screenshots</h2>
+      <p class="sub">Preview placeholders — real captures will be inserted once the interface is finalized.</p>
+      <div class="screens">
+        <div class="phone-frame" aria-label="Home screen screenshot placeholder">
+          <div class="phone-notch"></div>
+          <div class="phone-label">Home</div>
+          <div class="phone-note">Balance overview, accounts carousel, recent transactions, and floating navigation.</div>
+          <div class="phone-pill"></div>
+        </div>
+        <div class="phone-frame" aria-label="Accounts and credit cards screenshot placeholder">
+          <div class="phone-notch"></div>
+          <div class="phone-label">Accounts &amp; Credit Cards</div>
+          <div class="phone-note">Billing cycle tracking, due reminders, and transfer-based repayments.</div>
+          <div class="phone-pill"></div>
+        </div>
+        <div class="phone-frame" aria-label="Themes and Glass UI screenshot placeholder">
+          <div class="phone-notch"></div>
+          <div class="phone-label">Paper, Dark &amp; Glass UI</div>
+          <div class="phone-note">Minimal monochrome Paper and Dark themes with opt-in liquid glass refraction.</div>
+          <div class="phone-pill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>Built to stay on your phone</h2>
+      <p class="sub">No cloud sync, no telemetry, no analytics. Your financial ledger is encrypted locally.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Zero-network core app</h3>
+          <p><code>com.mizuq.app</code> declares no <code>INTERNET</code> permission. Parsing, categorization, deduplication, and statistics run strictly offline.</p>
+        </div>
+        <div class="card">
+          <h3>Encrypted at rest</h3>
+          <p>Room database encrypted with SQLCipher using a 256-bit key wrapped inside the Android Keystore, with Android Auto Backup disabled.</p>
+        </div>
+        <div class="card">
+          <h3>Credit card cycles</h3>
+          <p>Track custom billing cycle dates, view resettable cycle spend without losing history, get due reminders, and repay via transfers.</p>
+        </div>
+        <div class="card">
+          <h3>Bank &amp; UPI SMS capture</h3>
+          <p>Linear-time RE2/J templates parse allowlisted bank alerts in memory. Raw SMS bodies are never stored — only structured fields and a hash.</p>
+        </div>
+        <div class="card">
+          <h3>Optional read-only Gmail addon</h3>
+          <p>A separate companion APK requests only <code>gmail.readonly</code> for allowlisted bank/merchant alerts. No send, modify, or delete access.</p>
+        </div>
+        <div class="card">
+          <h3>Encrypted backups</h3>
+          <p>Move phones with passphrase-encrypted <code>.mizuqbak</code> files under your control. Unencrypted CSV exports require a 10-second confirmation warning.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="google-api">
+      <div class="compliance">
+        <span class="badge">Google API &amp; Limited Use Compliance</span>
+        <h2>App Purpose &amp; Gmail API Disclosure</h2>
+        <p class="sub" style="margin-bottom: 10px;">
+          mizuq is a personal expense-tracking Android application. Its optional companion addon (<code>com.mizuq.addon.gmail</code>) connects directly from the user's device to the Gmail REST API solely to read bank and merchant transaction alert emails and import structured expense/income entries into the user's own local ledger.
+        </p>
+        <ul>
+          <li><strong>Single read-only scope:</strong> <code>https://www.googleapis.com/auth/gmail.readonly</code> only — no sending, composing, modifying, or deleting email.</li>
+          <li><strong>Local processing only:</strong> Emails are filtered to allowlisted financial senders, parsed in memory on-device, and immediately discarded. Raw emails, subjects, and OAuth tokens are never stored or sent to any developer server.</li>
+          <li><strong>No AI, no image generation, no NCII:</strong> mizuq does <strong>not</strong> use Google APIs or any third-party service for AI/ML model training, image generation, media manipulation, or AI-generated non-consensual intimate imagery (NCII).</li>
+          <li><strong>Limited Use:</strong> Use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+          <li><strong>Policies &amp; control:</strong> Read our full <a href="privacy-policy.html">Privacy Policy</a> and <a href="tos.html">Terms of Service</a>. Access can be revoked anytime in mizuq Settings or at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 mizuq contributors · Apache License 2.0</div>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="tos.html">Terms of Service</a>
+        <a href="https://github.com/i-osho/mizuq">GitHub</a>
+        <a href="https://github.com/i-osho/mizuq/issues">Support / Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("themeToggle");
+      var root = document.documentElement;
+      var saved = null;
+      try { saved = localStorage.getItem("mizuq-theme"); } catch (e) {}
+      if (saved === "paper" || saved === "dark") root.setAttribute("data-theme", saved);
+      function label() {
+        var cur = root.getAttribute("data-theme");
+        btn.textContent = cur === "paper" ? "Dark" : cur === "dark" ? "Paper" : "Theme";
+      }
+      label();
+      btn.addEventListener("click", function () {
+        var isDark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var next = isDark ? "paper" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("mizuq-theme", next); } catch (e) {}
+        label();
+      });
+    })();
+  </script>
+</body>
+</html>

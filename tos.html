@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — mizuq</title>
+  <meta name="description" content="Terms of Service for mizuq (com.mizuq.app) and the optional read-only mizuq Gmail Addon (com.mizuq.addon.gmail).">
+  <style>
+    :root {
+      --bg: #F6F0DC; --surface: #FAF5E4; --card: #ECE4CB;
+      --text: #231F18; --muted: #665C47; --border: #D6CAA8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000; --surface: #0A0A0C; --card: #16161A;
+        --text: #FFFFFF; --muted: #A1A1AA; --border: #27272A;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.68 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: inherit; font-weight: 600; font-size: 18px;
+    }
+    .brand svg { width: 26px; height: 26px; fill: currentColor; }
+    nav { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+    nav a { color: inherit; text-decoration: none; }
+    nav a:hover { color: var(--text); }
+    main { padding: 48px 0 64px; }
+    h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.03em; margin: 0 0 10px; }
+    h2 { font-size: 21px; letter-spacing: -0.02em; margin: 34px 0 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+    .meta a, main a { color: inherit; text-underline-offset: 3px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em; background: var(--card); padding: 1px 6px; border-radius: 6px;
+    }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 40px;
+      font-size: 14px; color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: inherit; text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 16933.32 16933.32" aria-hidden="true">
+          <path d="M7926.15 2435.46l1338.07 566.87 -514.13 413.07c-35.16,790.97 32.96,1461.11 204.34,2010.4 173.57,549.29 448.22,1219.42 823.93,2010.4 1340.27,-1100.78 2249.89,-2045.56 2731.07,-2836.53l874.47 929.4c-342.76,32.95 -773.4,239.49 -1287.54,617.4 -549.29,377.91 -1287.53,894.24 -2214.73,1546.8 1340.26,2577.27 2849.71,4141.64 4532.74,4690.93l0 206.54c-652.56,35.15 -1048.05,239.49 -1184.27,619.6 -2093.9,-1546.8 -3587.96,-4055.96 -4480.01,-7527.47l0 7217.67c32.96,859.09 -377.91,1390.8 -1237,1597.33 35.15,-481.18 -496.56,-859.09 -1595.14,-1133.73l0 -206.54c788.78,68.12 1329.28,103.27 1621.5,103.27 292.23,0 437.24,-206.53 437.24,-619.6l0 -8298.67c0,-652.56 -17.58,-1287.54 -50.54,-1907.14zm-5303.94 11029.75l-103.27 -153.8c1715.99,-1715.99 2900.25,-3913.15 3552.81,-6591.48l-1597.33 0c-446.03,0 -856.9,50.53 -1234.81,153.8l-463.6 -463.6 3243.01 0 463.6 -617.41 927.2 823.94 -514.13 257.07c-859.09,3056.25 -2282.85,5253.41 -4273.48,6591.48z"/>
+        </svg>
+        <span>mizuq</span>
+      </a>
+      <nav>
+        <a href="/">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="https://github.com/i-osho/mizuq">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Terms of Service</h1>
+    <p class="meta">
+      <strong>Effective date:</strong> December 22, 2026<br>
+      <strong>Repository:</strong> <a href="https://github.com/i-osho/mizuq">https://github.com/i-osho/mizuq</a><br>
+      <strong>Apps covered:</strong> <code>mizuq</code> (<code>com.mizuq.app</code>) and the optional companion addon <code>mizuq Gmail Addon</code> (<code>com.mizuq.addon.gmail</code>)
+    </p>
+
+    <p>By installing or using mizuq or the optional mizuq Gmail Addon (together, the "Software"), you agree to these Terms of Service.</p>
+
+    <h2>1. Description of the Software</h2>
+    <p>mizuq is an open-source, local-only personal finance tracking application for Android. It helps you organize accounts, record and categorize transactions, view spending statistics, create passphrase-encrypted local backups, and optionally parse bank and UPI transaction notifications from SMS or (via the separately installed companion addon) read-only Gmail access.</p>
+    <p>The Software does <strong>not</strong> connect to bank servers, move money, pay bills, provide cloud synchronization, generate images, use AI/ML for NCII, or offer financial, tax, accounting, or legal advice.</p>
+
+    <h2>2. License</h2>
+    <p>The Software is distributed under the <strong>Apache License, Version 2.0</strong>. You may use, modify, and redistribute it in accordance with the terms of the <code>LICENSE</code> file at <a href="https://github.com/i-osho/mizuq">https://github.com/i-osho/mizuq</a>.</p>
+
+    <h2>3. Optional Gmail Addon &amp; Google Account Access</h2>
+    <ul>
+      <li>Use of <code>mizuq Gmail Addon</code> is optional and disabled unless you install and authorize it.</li>
+      <li>By connecting your Google Account, you authorize the addon to access Gmail messages strictly on a <strong>read-only</strong> basis (<code>https://www.googleapis.com/auth/gmail.readonly</code>) directly from your device, in accordance with our <a href="privacy-policy.html">Privacy Policy</a> and the Google API Services User Data Policy.</li>
+      <li>Your use of Gmail and Google's services remains subject to Google's applicable Terms of Service.</li>
+      <li>You may disconnect the addon anytime inside the app and revoke access at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</li>
+    </ul>
+
+    <h2>4. User Responsibilities</h2>
+    <ul>
+      <li><strong>Accuracy of records:</strong> Automatic parsing of SMS and email notifications is provided for convenience and may miss messages or misread updated bank templates. Always verify balances, due dates, credit card statements, and totals against official bank statements.</li>
+      <li><strong>Backups and passphrases:</strong> Because mizuq stores no data on any cloud server and disables Android Auto Backup, we cannot recover lost devices, deleted databases, or forgotten backup passphrases. You are solely responsible for creating and safeguarding your <code>.mizuqbak</code> backups and passphrases.</li>
+      <li><strong>Unencrypted exports:</strong> If you export data as plain-text CSV, you are responsible for protecting the resulting unencrypted file.</li>
+      <li><strong>Lawful use:</strong> You agree to use the Software only in compliance with applicable laws and only on devices and email accounts you own or are authorized to access.</li>
+    </ul>
+
+    <h2>5. Privacy</h2>
+    <p>Please review our <a href="privacy-policy.html">Privacy Policy</a>, which explains how the Software accesses and handles local SMS data, optional Gmail read-only data, and encrypted on-device storage.</p>
+
+    <h2>6. Disclaimer of Warranties</h2>
+    <p>THE SOFTWARE IS PROVIDED <strong>"AS IS"</strong>, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY, OR NON-INFRINGEMENT.</p>
+
+    <h2>7. Limitation of Liability</h2>
+    <p>To the maximum extent permitted by applicable law and consistent with the Apache License, Version 2.0, the contributors and maintainers of mizuq shall not be liable for any direct, indirect, incidental, special, consequential, or exemplary damages — including missed payments, late fees, overdrafts, inaccurate financial tracking, or loss of data — arising out of or relating to your use of or inability to use the Software.</p>
+
+    <h2>8. Changes and Termination</h2>
+    <ul>
+      <li>You may stop using the Software at any time by disconnecting any linked Gmail access and uninstalling the app(s).</li>
+      <li>We may update these Terms by publishing a revised version with a new effective date at <a href="https://mizuq.oshoraj.in/tos.html">mizuq.oshoraj.in/tos.html</a> and <a href="https://github.com/i-osho/mizuq">github.com/i-osho/mizuq</a>.</li>
+    </ul>
+
+    <h2>9. Contact</h2>
+    <p>For questions or issues regarding these Terms, open an issue on GitHub: <a href="https://github.com/i-osho/mizuq/issues">https://github.com/i-osho/mizuq/issues</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 mizuq contributors · Apache License 2.0</div>
+      <div><a href="/">Home</a> · <a href="privacy-policy.html">Privacy Policy</a></div>
+    </div>
+  </footer>
+</body>
+</html>
