@@ -13,9 +13,14 @@
   // Water-ripple theme switcher (shared across all pages)
   var themeBtn = document.getElementById("themeBtn");
   var themeLabel = document.getElementById("themeLabel");
+  var themeIcon = document.getElementById("themeIcon");
+  var sunPath = "M12 4v2m0 12v2M4 12h2m12 0h2m-2.93-5.07-1.41 1.41M8.34 15.66l-1.41 1.41m0-10.14 1.41 1.41m7.32 7.32 1.41 1.41M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z";
+  var moonPath = "M20 14.5A8 8 0 0 1 9.5 4a6.5 6.5 0 1 0 10.5 10.5Z";
   function syncThemeLabel() {
-    if (themeLabel) themeLabel.textContent = isDarkNow() ? "Paper" : "Dark";
-    if (themeBtn) themeBtn.setAttribute("aria-label", isDarkNow() ? "Switch to Paper theme" : "Switch to Dark theme");
+    var dark = isDarkNow();
+    if (themeLabel) themeLabel.textContent = dark ? "Paper" : "Dark";
+    if (themeIcon) themeIcon.setAttribute("d", dark ? sunPath : moonPath);
+    if (themeBtn) themeBtn.setAttribute("aria-label", dark ? "Switch to Paper theme" : "Switch to Dark theme");
   }
   syncThemeLabel();
 
@@ -124,8 +129,8 @@
     }, { passive: true });
   }
 
-  // Terrain route interactive stops
-  var routeStops = document.querySelectorAll("[data-route-step]");
+  // Route pipeline: exact path-locked nodes, interactive draw-to-step, traveling signal pulse & auto-advance
+  var routeStops = Array.prototype.slice.call(document.querySelectorAll("[data-route-step]"));
   var routeData = [
     {
       title: "Bank SMS or email arrives",
@@ -135,7 +140,7 @@
     {
       title: "Allowlist & authenticity check",
       body: "SMS headers must match a bundled or user-added bank pattern. Email alerts must pass the allowlist and explicit SPF, DKIM, or DMARC verification; spam and trash are excluded.",
-      fact: "Zero arbitrary sender access; email alerts always land in your Inbox for review."
+      fact: "Email alerts always land in your Inbox first for review."
     },
     {
       title: "Linear-time RE2/J template match",
@@ -153,19 +158,98 @@
       fact: "com.mizuq.app declares zero INTERNET permission."
     }
   ];
-  if (routeStops.length) {
+  var routeTrack = document.getElementById("routeTrack");
+  var routeProgress = document.getElementById("routeProgress");
+  var routePulse = document.getElementById("routePulse");
+  var routeCanvas = document.getElementById("routeCanvas");
+  var routeNodes = Array.prototype.slice.call(document.querySelectorAll("[data-step]"));
+  if (routeStops.length && routeTrack && routeTrack.getTotalLength) {
+    var totalLen = routeTrack.getTotalLength();
+    var stepFractions = [0.02, 0.26, 0.50, 0.74, 0.98];
+    var stepLengths = stepFractions.map(function (f) { return totalLen * f; });
+    var activeStep = 0;
+    var userInteracted = false;
+    var pulseRaf = null;
+    var autoTimer = null;
+
+    // Position every SVG node mathematically ON the curve so nothing ever floats off the path
+    routeNodes.forEach(function (node, idx) {
+      var pt = routeTrack.getPointAtLength(stepLengths[idx]);
+      node.setAttribute("transform", "translate(" + pt.x.toFixed(2) + " " + pt.y.toFixed(2) + ")");
+    });
+    if (routeProgress) {
+      routeProgress.style.strokeDasharray = totalLen.toFixed(2);
+      routeProgress.style.strokeDashoffset = (totalLen - stepLengths[0]).toFixed(2);
+    }
+
     var rTitle = document.getElementById("routeTitle");
     var rBody = document.getElementById("routeBody");
     var rFact = document.getElementById("routeFact");
+
+    function selectStep(idx, fromUser) {
+      if (fromUser) {
+        userInteracted = true;
+        if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+      }
+      activeStep = idx;
+      routeStops.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === idx)); });
+      routeNodes.forEach(function (n, i) {
+        n.classList.toggle("is-active", i === idx);
+        n.classList.toggle("is-passed", i < idx);
+      });
+      if (routeProgress) {
+        routeProgress.style.strokeDashoffset = (totalLen - stepLengths[idx]).toFixed(2);
+      }
+      var item = routeData[idx];
+      if (rTitle) rTitle.textContent = item.title;
+      if (rBody) rBody.textContent = item.body;
+      if (rFact) rFact.textContent = item.fact;
+    }
+
     routeStops.forEach(function (btn, idx) {
-      btn.addEventListener("click", function () {
-        routeStops.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-        var item = routeData[idx];
-        if (rTitle) rTitle.textContent = item.title;
-        if (rBody) rBody.textContent = item.body;
-        if (rFact) rFact.textContent = item.fact;
+      btn.addEventListener("click", function () { selectStep(idx, true); });
+    });
+    routeNodes.forEach(function (node, idx) {
+      node.addEventListener("click", function () { selectStep(idx, true); });
+      node.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectStep(idx, true); }
       });
     });
+
+    selectStep(0, false);
+
+    // Continuous smooth traveling light bead along the active route curve
+    if (!reduced && routePulse) {
+      var startTs = null;
+      var tick = function (ts) {
+        if (startTs === null) startTs = ts;
+        var span = Math.max(stepLengths[activeStep], totalLen * 0.24);
+        var cycle = ((ts - startTs) % 2400) / 2400;
+        var dist = cycle * span;
+        var pt = routeTrack.getPointAtLength(dist);
+        routePulse.setAttribute("cx", pt.x.toFixed(2));
+        routePulse.setAttribute("cy", pt.y.toFixed(2));
+        routePulse.setAttribute("opacity", cycle < 0.08 ? (cycle / 0.08).toFixed(2) : cycle > 0.9 ? ((1 - cycle) / 0.1).toFixed(2) : "1");
+        pulseRaf = requestAnimationFrame(tick);
+      };
+      pulseRaf = requestAnimationFrame(tick);
+
+      // Gentle auto-walk through stops until the visitor interacts or hovers
+      var routePaused = false;
+      if (routeCanvas) {
+        routeCanvas.addEventListener("pointerenter", function () { routePaused = true; });
+        routeCanvas.addEventListener("pointerleave", function () { routePaused = false; });
+      }
+      autoTimer = setInterval(function () {
+        if (!userInteracted && !routePaused && document.visibilityState === "visible") {
+          selectStep((activeStep + 1) % routeData.length, false);
+        }
+      }, 2800);
+    } else if (routePulse) {
+      var endPt = routeTrack.getPointAtLength(stepLengths[0]);
+      routePulse.setAttribute("cx", endPt.x.toFixed(2));
+      routePulse.setAttribute("cy", endPt.y.toFixed(2));
+    }
   }
 
   // Interactive Afterimage SMS parser demo (sample anonymized data)

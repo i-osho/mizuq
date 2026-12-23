@@ -32,7 +32,7 @@
         </nav>
         <div class="nav-actions">
           <button class="theme-toggle" id="themeBtn" type="button" aria-label="Switch theme">
-            <span class="theme-swatch" aria-hidden="true"></span>
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path id="themeIcon" d="M12 4v2m0 12v2M4 12h2m12 0h2m-2.93-5.07-1.41 1.41M8.34 15.66l-1.41 1.41m0-10.14 1.41 1.41m7.32 7.32 1.41 1.41M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z"/></svg>
             <span id="themeLabel">Paper</span>
           </button>
           <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
@@ -63,11 +63,7 @@
             <a class="ts-button" href="https://github.com/i-osho/mizuq/releases">Download APK</a>
             <a class="btn-ghost" href="https://github.com/i-osho/mizuq">View source</a>
           </div>
-          <div class="hero-meta enter" style="--d:290ms">
-            <span><i class="dot dot-inc" aria-hidden="true"></i>Offline core</span>
-            <span><i class="dot dot-gold" aria-hidden="true"></i>Android 8.0+</span>
-            <span><i class="dot dot-exp" aria-hidden="true"></i>Apache-2.0</span>
-          </div>
+          <div class="hero-meta enter" style="--d:290ms">Android 8.0+ · Apache-2.0 · Offline core</div>
         </div>
 
         <div class="phone-stage enter" style="--d:180ms">
@@ -217,7 +213,7 @@
     <section class="band" aria-labelledby="pillars-title">
       <div class="wrap">
         <div class="band-head reveal">
-          <h2 id="pillars-title">Built to stay offline on your device.</h2>
+          <h2 id="pillars-title">Offline by default.</h2>
           <p>Most trackers ask for cloud sign-in or account aggregator access. mizuq keeps the core app completely offline.</p>
         </div>
         <div class="pillars reveal">
@@ -239,23 +235,40 @@
       </div>
     </section>
 
-    <!-- 3. Terrain interactive SMS-to-SQLCipher route -->
+    <!-- 3. Animated SMS-to-SQLCipher route -->
     <section class="band" id="pipeline" aria-labelledby="route-heading">
       <div class="wrap">
         <div class="band-head reveal">
-          <h2 id="route-heading">How a bank alert becomes one clean entry.</h2>
-          <p>Select a stop along the route to see what stays in memory and what is kept.</p>
+          <h2 id="route-heading">From bank alert to ledger row.</h2>
+          <p>Click any stop on the track or below to trace what stays in memory and what is stored.</p>
         </div>
         <div class="route-grid reveal">
           <div class="route-canvas" id="routeCanvas">
-            <svg class="route-svg" viewBox="0 0 640 120" aria-hidden="true">
-              <path class="route-path-bg" d="M 32 92 C 128 92, 128 32, 224 32 S 320 92, 416 92 S 512 28, 608 28"/>
-              <path class="route-path-fg" d="M 32 92 C 128 92, 128 32, 224 32 S 320 92, 416 92 S 512 28, 608 28"/>
-              <circle cx="32" cy="92" r="6" fill="var(--ink)"/>
-              <circle cx="176" cy="46" r="6" fill="var(--ink)"/>
-              <circle cx="320" cy="62" r="6" fill="var(--gold)"/>
-              <circle cx="464" cy="78" r="6" fill="var(--expense)"/>
-              <circle cx="608" cy="28" r="7" fill="var(--income)"/>
+            <svg class="route-svg" viewBox="0 0 640 96" role="img" aria-label="Five-stage local processing route from bank alert to SQLCipher database">
+              <path id="routeTrack" class="route-track" d="M 30 62 L 152 62 Q 186 62 204 48 Q 222 34 256 34 L 384 34 Q 418 34 436 48 Q 454 62 488 62 L 610 62"/>
+              <path class="route-flow" d="M 30 62 L 152 62 Q 186 62 204 48 Q 222 34 256 34 L 384 34 Q 418 34 436 48 Q 454 62 488 62 L 610 62"/>
+              <path id="routeProgress" class="route-progress" d="M 30 62 L 152 62 Q 186 62 204 48 Q 222 34 256 34 L 384 34 Q 418 34 436 48 Q 454 62 488 62 L 610 62"/>
+              <circle id="routePulse" class="route-pulse-dot" cx="30" cy="62" r="4.5"/>
+              <g class="route-node" data-step="0" tabindex="0" role="button" aria-label="Step 1: Alert arrives">
+                <circle class="route-node-ring" r="14"/>
+                <circle class="route-node-dot" r="7"/>
+              </g>
+              <g class="route-node" data-step="1" tabindex="0" role="button" aria-label="Step 2: Allowlist">
+                <circle class="route-node-ring" r="14"/>
+                <circle class="route-node-dot" r="7"/>
+              </g>
+              <g class="route-node" data-step="2" tabindex="0" role="button" aria-label="Step 3: RE2/J parse">
+                <circle class="route-node-ring" r="14"/>
+                <circle class="route-node-dot" r="7"/>
+              </g>
+              <g class="route-node" data-step="3" tabindex="0" role="button" aria-label="Step 4: Discard raw">
+                <circle class="route-node-ring" r="14"/>
+                <circle class="route-node-dot" r="7"/>
+              </g>
+              <g class="route-node" data-step="4" tabindex="0" role="button" aria-label="Step 5: SQLCipher">
+                <circle class="route-node-ring" r="14"/>
+                <circle class="route-node-dot" r="7"/>
+              </g>
             </svg>
             <div class="route-stops" role="group" aria-label="Processing steps">
               <button class="route-stop" type="button" data-route-step="0" aria-pressed="true">Alert arrives</button>
@@ -280,7 +293,7 @@
     <section class="band" aria-labelledby="parser-heading">
       <div class="wrap">
         <div class="band-head reveal">
-          <h2 id="parser-heading">Structured rows in, raw text thrown away.</h2>
+          <h2 id="parser-heading">Keep the entry, drop the message.</h2>
           <p>Try an anonymized sample to see how mizuq extracts fields or drops OTPs before anything touches the database.</p>
         </div>
         <div class="reveal">
@@ -308,7 +321,7 @@
     <section class="band" id="try" aria-labelledby="try-heading">
       <div class="wrap">
         <div class="band-head reveal">
-          <h2 id="try-heading">Glanceable totals, deep stats when you opt in.</h2>
+          <h2 id="try-heading">Totals first. Deeper stats if you turn them on.</h2>
           <p>Switch ranges below to see the donut breakdown, live summary strip, and grouped rows recalculate together.</p>
         </div>
         <div class="reveal">
@@ -386,11 +399,11 @@
     <section class="band" id="compliance" aria-labelledby="gmail-heading">
       <div class="wrap">
         <div class="band-head reveal">
-          <h2 id="gmail-heading">Quiet design, strict Gmail boundaries.</h2>
-          <p>Paper and Dark themes switch with a water-ripple transition, plus an optional read-only Gmail companion app.</p>
+          <h2 id="gmail-heading">Themes and optional Gmail access.</h2>
+          <p>Paper and Dark switch with a water-ripple transition. Gmail stays off unless you install the companion addon.</p>
         </div>
-        <div class="two-col reveal">
-          <div class="bento">
+        <div class="two-col-open reveal">
+          <div>
             <h3>Designed for daily use on Android</h3>
             <ul>
               <li><strong>Paper, Dark &amp; System:</strong> warm yellowish washi paper or pure OLED black with matching launcher icons that switch cleanly when you exit.</li>
@@ -399,7 +412,7 @@
               <li><strong>App lock &amp; privacy screen:</strong> optional biometric unlock and <code>FLAG_SECURE</code> screenshot blocking.</li>
             </ul>
           </div>
-          <div class="bento">
+          <div>
             <h3>Optional Gmail addon (<code>gmail.readonly</code>)</h3>
             <p>Install <code>com.mizuq.addon.gmail</code> separately only if you want bank and merchant email alerts parsed into your local Inbox. It requests the single scope <code>https://www.googleapis.com/auth/gmail.readonly</code>.</p>
             <ul>
@@ -416,7 +429,7 @@
     <!-- 8. Closing CTA -->
     <section class="closing reveal" aria-labelledby="close-heading">
       <div class="wrap">
-        <h2 id="close-heading">Open source, built in the open.</h2>
+        <h2 id="close-heading">Open source under Apache-2.0.</h2>
         <p>Inspect every line, verify the merged manifest yourself, or grab the latest APK from GitHub Releases.</p>
         <div class="hero-actions">
           <a class="ts-button" href="https://github.com/i-osho/mizuq/releases">Download APK</a>
