@@ -185,6 +185,8 @@
     var rTitle = document.getElementById("routeTitle");
     var rBody = document.getElementById("routeBody");
     var rFact = document.getElementById("routeFact");
+    var rDetail = document.querySelector(".route-detail");
+    var startTs = null;
 
     function selectStep(idx, fromUser) {
       if (fromUser) {
@@ -192,6 +194,7 @@
         if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
       }
       activeStep = idx;
+      startTs = null;
       routeStops.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === idx)); });
       routeNodes.forEach(function (n, i) {
         n.classList.toggle("is-active", i === idx);
@@ -204,6 +207,11 @@
       if (rTitle) rTitle.textContent = item.title;
       if (rBody) rBody.textContent = item.body;
       if (rFact) rFact.textContent = item.fact;
+      if (rDetail && !reduced) {
+        rDetail.classList.remove("swap");
+        void rDetail.offsetWidth;
+        rDetail.classList.add("swap");
+      }
     }
 
     routeStops.forEach(function (btn, idx) {
@@ -220,12 +228,12 @@
 
     // Continuous smooth traveling light bead along the active route curve
     if (!reduced && routePulse) {
-      var startTs = null;
       var tick = function (ts) {
         if (startTs === null) startTs = ts;
         var span = Math.max(stepLengths[activeStep], totalLen * 0.24);
-        var cycle = ((ts - startTs) % 2400) / 2400;
-        var dist = cycle * span;
+        var cycle = ((ts - startTs) % 2100) / 2100;
+        var eased = cycle < 0.5 ? 2 * cycle * cycle : 1 - Math.pow(-2 * cycle + 2, 2) / 2;
+        var dist = eased * span;
         var pt = routeTrack.getPointAtLength(dist);
         routePulse.setAttribute("cx", pt.x.toFixed(2));
         routePulse.setAttribute("cy", pt.y.toFixed(2));
@@ -298,9 +306,10 @@
       if (pRaw) pRaw.textContent = s.raw;
       if (pOut) {
         pOut.innerHTML = "";
-        s.rows.forEach(function (pair) {
+        s.rows.forEach(function (pair, idx) {
           var div = document.createElement("div");
           div.className = "kv";
+          div.style.animationDelay = (idx * 35) + "ms";
           var k = document.createElement("span");
           k.textContent = pair[0];
           var v = document.createElement("strong");
@@ -391,22 +400,30 @@
       var circ = 2 * Math.PI * 72;
       var offset = 0;
       if (dSvg) {
-        dSvg.innerHTML = "";
-        d.cats.forEach(function (c) {
+        // Reuse persistent <circle> nodes so CSS stroke transitions morph smoothly across range switches
+        var existing = dSvg.querySelectorAll("circle.donut-seg");
+        if (existing.length !== d.cats.length) {
+          dSvg.innerHTML = "";
+          d.cats.forEach(function () {
+            var cEl = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            cEl.setAttribute("cx", "98");
+            cEl.setAttribute("cy", "98");
+            cEl.setAttribute("r", "72");
+            cEl.setAttribute("fill", "none");
+            cEl.setAttribute("stroke-width", "18");
+            cEl.setAttribute("transform", "rotate(-90 98 98)");
+            cEl.setAttribute("class", "donut-seg");
+            dSvg.appendChild(cEl);
+          });
+          existing = dSvg.querySelectorAll("circle.donut-seg");
+        }
+        d.cats.forEach(function (c, i) {
           var frac = c.amt / d.expense;
           var len = Math.max(0, frac * circ - 4);
-          var circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          circle.setAttribute("cx", "98");
-          circle.setAttribute("cy", "98");
-          circle.setAttribute("r", "72");
-          circle.setAttribute("fill", "none");
+          var circle = existing[i];
           circle.setAttribute("stroke", c.color);
-          circle.setAttribute("stroke-width", "18");
           circle.setAttribute("stroke-dasharray", len.toFixed(2) + " " + circ.toFixed(2));
           circle.setAttribute("stroke-dashoffset", (-offset).toFixed(2));
-          circle.setAttribute("transform", "rotate(-90 98 98)");
-          circle.setAttribute("class", "donut-seg");
-          dSvg.appendChild(circle);
           offset += frac * circ;
         });
       }

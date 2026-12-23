@@ -467,16 +467,28 @@ code {
   from { stroke-dashoffset: 28; }
   to { stroke-dashoffset: 0; }
 }
+@keyframes nodePulse {
+  0% { transform: scale(0.95); opacity: 0.78; }
+  70% { transform: scale(1.48); opacity: 0; }
+  100% { transform: scale(1.48); opacity: 0; }
+}
+@keyframes detailSwap {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .route-node { cursor: pointer; outline: none; }
 .route-node-ring {
   fill: none; stroke: var(--gold); stroke-width: 2;
   opacity: 0; transform-box: fill-box; transform-origin: center;
-  transition: opacity 280ms var(--ease), transform 360ms var(--ease);
 }
-.route-node.is-active .route-node-ring { opacity: 0.65; transform: scale(1.15); }
+.route-node.is-active .route-node-ring {
+  animation: nodePulse 1.9s var(--ease) infinite;
+}
+.route-node[data-step="3"].is-active .route-node-ring { stroke: var(--expense); }
+.route-node[data-step="4"].is-active .route-node-ring { stroke: var(--income); }
 .route-node-dot {
   fill: var(--surface); stroke: var(--line-strong); stroke-width: 2.2;
-  transition: fill 260ms var(--ease), stroke 260ms var(--ease), r 260ms var(--ease);
+  transition: fill 260ms var(--ease), stroke 260ms var(--ease);
 }
 .route-node.is-passed .route-node-dot { fill: var(--gold); stroke: var(--gold); }
 .route-node.is-active .route-node-dot { fill: var(--ink); stroke: var(--gold); stroke-width: 3; }
@@ -507,8 +519,9 @@ code {
   padding: 8px 0 8px 28px;
   border-left: 2px solid var(--gold);
   display: flex; flex-direction: column; justify-content: center; gap: 14px;
-  transition: opacity 220ms var(--ease);
 }
+.route-detail.swap { animation: detailSwap 320ms var(--ease) both; }
+.parser-box .kv { animation: detailSwap 280ms var(--ease) both; }
 .route-detail h3 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
 .route-detail p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
 .route-fact {
@@ -591,6 +604,20 @@ code {
 .cycle-hero { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 .cycle-ring-lg { width: 108px; height: 108px; flex-shrink: 0; }
 .cycle-ring-arc { transition: stroke-dashoffset 520ms var(--ease); }
+
+/* Showcase mockup gallery (real Android captures) */
+.showcase-stack { display: grid; gap: 18px; }
+.showcase-figure { margin: 0; }
+.showcase-figure img {
+  width: 100%; height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.showcase-figure figcaption {
+  margin-top: 10px;
+  font-size: 13.5px; color: var(--muted);
+}
 
 /* Split disclosure & open source */
 .two-col {
@@ -751,7 +778,7 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .enter, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
-  .route-flow { animation: none !important; }
+  .route-flow, .route-node.is-active .route-node-ring, .route-detail.swap, .parser-box .kv { animation: none !important; }
   .route-progress, .route-node-ring, .route-node-dot { transition: none !important; }
   .phone-pane, .p-bar, .donut-seg, .cycle-ring-arc { transition: none !important; }
 }
