@@ -499,4 +499,143 @@
     });
     renderCycle("28");
   }
+
+  // Circular swipeable Coverflow screen mockup carousel
+  var cfWrap = document.getElementById("screenCarousel");
+  var cfStage = document.getElementById("cfStage");
+  if (cfWrap && cfStage) {
+    var cfSlides = Array.prototype.slice.call(cfStage.querySelectorAll(".cf-slide"));
+    var cfDotsWrap = document.getElementById("cfDots");
+    var cfTitle = document.getElementById("cfTitle");
+    var cfSub = document.getElementById("cfSub");
+    var cfPrev = document.getElementById("cfPrev");
+    var cfNext = document.getElementById("cfNext");
+    var cfN = cfSlides.length;
+    var cfActive = 0;
+    var dragPx = 0;
+    var dragging = false;
+    var dragStartX = 0;
+    var dragMoved = false;
+    var wheelLock = 0;
+
+    var cfDots = cfSlides.map(function (slide, idx) {
+      var dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "cf-dot";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", slide.getAttribute("data-caption") || ("Screen " + (idx + 1)));
+      dot.addEventListener("click", function () { goTo(idx); });
+      if (cfDotsWrap) cfDotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    function signedOffset(idx, center) {
+      var d = ((idx - center) % cfN + cfN) % cfN;
+      if (d > cfN / 2) d -= cfN;
+      return d;
+    }
+
+    function layoutSlides() {
+      var w = cfStage.clientWidth || 1000;
+      var step1 = Math.min(248, w * 0.255);
+      var step2 = Math.min(436, w * 0.445);
+      var dragFrac = dragPx / Math.max(step1, 1);
+
+      cfSlides.forEach(function (slide, idx) {
+        var raw = signedOffset(idx, cfActive) + dragFrac;
+        var abs = Math.abs(raw);
+        var sign = raw < 0 ? -1 : 1;
+        var tx;
+        if (abs <= 1) {
+          tx = raw * step1;
+        } else if (abs <= 2) {
+          tx = sign * (step1 + (abs - 1) * (step2 - step1));
+        } else {
+          tx = sign * (step2 + Math.min(abs - 2, 1) * 90);
+        }
+        var scale = Math.max(0.48, abs <= 1 ? 1 - 0.19 * abs : 0.81 - 0.18 * (abs - 1));
+        var op = abs <= 0.01 ? 1 : abs <= 1 ? 1 - 0.28 * abs : abs <= 2 ? 0.72 - 0.36 * (abs - 1) : Math.max(0, 0.36 * (1 - (abs - 2)));
+        var z = 20 - Math.round(abs * 5);
+
+        slide.style.transform = "translate3d(" + tx.toFixed(1) + "px, 0, 0) scale(" + scale.toFixed(3) + ")";
+        slide.style.opacity = op.toFixed(3);
+        slide.style.zIndex = String(z);
+        slide.style.pointerEvents = abs <= 2.2 ? "auto" : "none";
+        slide.classList.toggle("is-center", idx === cfActive && !dragging);
+        slide.setAttribute("aria-hidden", abs > 2.2 ? "true" : "false");
+      });
+
+      var cur = cfSlides[cfActive];
+      if (cfTitle) cfTitle.textContent = cur.getAttribute("data-caption") || "";
+      if (cfSub) cfSub.textContent = cur.getAttribute("data-sub") || "";
+      cfDots.forEach(function (dot, i) { dot.setAttribute("aria-selected", String(i === cfActive)); });
+    }
+
+    function goTo(idx) {
+      cfActive = ((idx % cfN) + cfN) % cfN;
+      dragPx = 0;
+      layoutSlides();
+    }
+
+    cfSlides.forEach(function (slide, idx) {
+      slide.addEventListener("click", function () {
+        if (dragMoved) return;
+        if (idx !== cfActive) goTo(idx);
+      });
+    });
+
+    if (cfPrev) cfPrev.addEventListener("click", function () { goTo(cfActive - 1); });
+    if (cfNext) cfNext.addEventListener("click", function () { goTo(cfActive + 1); });
+
+    cfStage.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      dragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragPx = 0;
+      cfStage.classList.add("is-dragging");
+      cfStage.setPointerCapture(e.pointerId);
+    });
+    cfStage.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      dragPx = e.clientX - dragStartX;
+      if (Math.abs(dragPx) > 8) dragMoved = true;
+      layoutSlides();
+    });
+    function finishDrag() {
+      if (!dragging) return;
+      dragging = false;
+      cfStage.classList.remove("is-dragging");
+      var threshold = Math.min(68, (cfStage.clientWidth || 600) * 0.12);
+      if (dragPx <= -threshold) {
+        goTo(cfActive + 1);
+      } else if (dragPx >= threshold) {
+        goTo(cfActive - 1);
+      } else {
+        dragPx = 0;
+        layoutSlides();
+      }
+      setTimeout(function () { dragMoved = false; }, 0);
+    }
+    cfStage.addEventListener("pointerup", finishDrag);
+    cfStage.addEventListener("pointercancel", finishDrag);
+
+    cfStage.addEventListener("wheel", function (e) {
+      var dominant = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+      if (Math.abs(dominant) < 18) return;
+      e.preventDefault();
+      var now = Date.now();
+      if (now - wheelLock < 280) return;
+      wheelLock = now;
+      goTo(cfActive + (dominant > 0 ? 1 : -1));
+    }, { passive: false });
+
+    cfWrap.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); goTo(cfActive - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); goTo(cfActive + 1); }
+    });
+
+    window.addEventListener("resize", layoutSlides);
+    layoutSlides();
+  }
 })();

@@ -13,7 +13,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>try{var t=localStorage.getItem("mizuq-theme");if(t==="paper"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <link rel="stylesheet" href="/site/font.css">
-  <link rel="stylesheet" href="/site/mizuq.css?v=5">
+  <link rel="stylesheet" href="/site/mizuq.css?v=6">
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -399,22 +399,53 @@
       </div>
     </section>
 
-    <!-- 7. Real Android app showcase -->
+    <!-- 7. Real Android app showcase (circular swipeable Coverflow carousel) -->
     <section class="band" id="screens" aria-labelledby="screens-heading">
       <div class="wrap">
         <div class="band-head reveal">
           <h2 id="screens-heading">Real screens, Dark and Paper.</h2>
-          <p>Captured directly from the Android app running locally with anonymized sample data — including optical liquid-glass refraction on Android 13+.</p>
+          <p>Drag, swipe, or click any screen to cycle through the live app captured with anonymized sample data and optical frosted glass.</p>
         </div>
-        <div class="showcase-stack reveal">
-          <figure class="showcase-figure">
-            <img src="/site/assets/mockup-showcase.png" width="1600" height="920" loading="lazy" alt="Five real mizuq Android screens: Paper Transactions, Dark Accounts with slice credit card cycle, Dark Home Net Worth, Dark Stats category donut, and Paper Settings.">
-            <figcaption>Transactions, Accounts &amp; billing cycle, Home Net Worth, Stats Donut, and Appearance &amp; Glass UI.</figcaption>
-          </figure>
-          <figure class="showcase-figure">
-            <img src="/site/assets/mockup-stats.png" width="1600" height="900" loading="lazy" alt="Four real mizuq Android screens on a Washi Paper canvas: Paper Home, Dark Monthly Trend and Recurring, Dark Top Places and Extremes, and Paper Accounts with billing cycle due reminder.">
-            <figcaption>Opt-in Flow trend &amp; recurring subscriptions, Top Places &amp; extremes, and due bill reminders.</figcaption>
-          </figure>
+        <div class="cf-wrap reveal" role="region" aria-roledescription="carousel" aria-label="mizuq app screens" tabindex="0" id="screenCarousel">
+          <div class="cf-stage" id="cfStage">
+            <figure class="cf-slide" data-caption="Home · Dark" data-sub="Net worth, monthly pulse &amp; credit cycle summary">
+              <img src="/site/assets/screen-home-dark.png?v=3" width="520" height="1136" alt="mizuq Home screen in Dark theme with net worth and bento summary tiles" draggable="false">
+            </figure>
+            <figure class="cf-slide" data-caption="Accounts &amp; Credit Cycle" data-sub="Billing cycle progress ring, due alert &amp; Pay bill transfer">
+              <img src="/site/assets/screen-accounts-dark.png?v=3" width="520" height="1136" alt="mizuq Accounts screen in Dark theme showing HDFC Savings and slice credit card cycle" draggable="false">
+            </figure>
+            <figure class="cf-slide" data-caption="Transactions · Dark" data-sub="Search, range chips &amp; grouped day cards">
+              <img src="/site/assets/screen-tx-dark.png?v=3" width="520" height="1136" alt="mizuq Transactions screen in Dark theme with grouped day cards and summary strip" draggable="false">
+            </figure>
+            <figure class="cf-slide" data-caption="Stats · Categories" data-sub="Category donut chart with month-over-month deltas">
+              <img src="/site/assets/screen-stats-dark.png?v=3" width="520" height="1136" alt="mizuq Stats screen in Dark theme showing category donut chart" draggable="false">
+            </figure>
+            <figure class="cf-slide" data-caption="Stats · Flow &amp; Recurring" data-sub="Savings rate, monthly trend &amp; subscription detection">
+              <img src="/site/assets/screen-flow-dark.png?v=3" width="520" height="1136" alt="mizuq Stats Flow tab in Dark theme showing monthly trend bars and recurring bills" draggable="false">
+            </figure>
+            <figure class="cf-slide" data-caption="Home · Paper" data-sub="Warm washi paper theme with calibrated frosted glass">
+              <img src="/site/assets/screen-home-paper.png?v=3" width="520" height="1136" alt="mizuq Home screen in Paper theme" draggable="false">
+            </figure>
+            <figure class="cf-slide" data-caption="Accounts · Paper" data-sub="Clear balance cards with due bill reminder">
+              <img src="/site/assets/screen-accounts-paper.png?v=3" width="520" height="1136" alt="mizuq Accounts screen in Paper theme" draggable="false">
+            </figure>
+            <figure class="cf-slide" data-caption="Settings &amp; Glass UI" data-sub="System / Paper / Dark thumbnails &amp; uniform toggle rows">
+              <img src="/site/assets/screen-settings-paper.png?v=3" width="520" height="1136" alt="mizuq Settings screen in Paper theme with theme previews and toggles" draggable="false">
+            </figure>
+          </div>
+          <div class="cf-controls">
+            <button class="cf-btn" id="cfPrev" type="button" aria-label="Previous screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg>
+            </button>
+            <div class="cf-meta" aria-live="polite">
+              <strong id="cfTitle">Home · Dark</strong>
+              <span id="cfSub">Net worth, monthly pulse &amp; credit cycle summary</span>
+            </div>
+            <button class="cf-btn" id="cfNext" type="button" aria-label="Next screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="cf-dots" id="cfDots" role="tablist" aria-label="Choose app screen"></div>
         </div>
       </div>
     </section>
@@ -477,6 +508,6 @@
     </div>
   </footer>
 
-  <script src="/site/mizuq.js?v=5" defer></script>
+  <script src="/site/mizuq.js?v=6" defer></script>
 </body>
 </html>
