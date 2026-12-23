@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — mizuq</title>
+  <meta name="description" content="Learn how mizuq is architected across pure Kotlin domain logic, SQLCipher encrypted storage, SMS parsing, and an isolated optional Gmail addon.">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5EFE0" media="(prefers-color-scheme: light)">
+  <script>try{var t=localStorage.getItem("mizuq-theme");if(t==="paper"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="/site/font.css">
+  <link rel="stylesheet" href="/site/mizuq.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="/" rel="home">
+          <svg viewBox="0 0 16933.32 16933.32" aria-hidden="true">
+            <path d="M7926.15 2435.46l1338.07 566.87 -514.13 413.07c-35.16,790.97 32.96,1461.11 204.34,2010.4 173.57,549.29 448.22,1219.42 823.93,2010.4 1340.27,-1100.78 2249.89,-2045.56 2731.07,-2836.53l874.47 929.4c-342.76,32.95 -773.4,239.49 -1287.54,617.4 -549.29,377.91 -1287.53,894.24 -2214.73,1546.8 1340.26,2577.27 2849.71,4141.64 4532.74,4690.93l0 206.54c-652.56,35.15 -1048.05,239.49 -1184.27,619.6 -2093.9,-1546.8 -3587.96,-4055.96 -4480.01,-7527.47l0 7217.67c32.96,859.09 -377.91,1390.8 -1237,1597.33 35.15,-481.18 -496.56,-859.09 -1595.14,-1133.73l0 -206.54c788.78,68.12 1329.28,103.27 1621.5,103.27 292.23,0 437.24,-206.53 437.24,-619.6l0 -8298.67c0,-652.56 -17.58,-1287.54 -50.54,-1907.14zm-5303.94 11029.75l-103.27 -153.8c1715.99,-1715.99 2900.25,-3913.15 3552.81,-6591.48l-1597.33 0c-446.03,0 -856.9,50.53 -1234.81,153.8l-463.6 -463.6 3243.01 0 463.6 -617.41 927.2 823.94 -514.13 257.07c-859.09,3056.25 -2282.85,5253.41 -4273.48,6591.48z"/>
+          </svg>
+          <span>mizuq</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/about" aria-current="page">About</a>
+          <a href="https://github.com/i-osho/mizuq/releases">Releases</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="themeBtn" type="button" aria-label="Switch theme">
+            <span class="theme-swatch" aria-hidden="true"></span>
+            <span id="themeLabel">Paper</span>
+          </button>
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="/">Home</a>
+        <a href="/about" aria-current="page">About</a>
+        <a href="https://github.com/i-osho/mizuq/releases">Releases</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap wrap-doc">
+      <section class="page-hero enter">
+        <h1>About mizuq</h1>
+        <p>A privacy-first personal finance tracker for Android built in Kotlin and Jetpack Compose for everyday banking, cards, and UPI in India — with zero servers and full user ownership.</p>
+        <div class="doc-summary">
+          <div class="bento"><strong>Offline core</strong><span>Zero INTERNET permission in <code>com.mizuq.app</code>.</span></div>
+          <div class="bento"><strong>Encrypted ledger</strong><span>Room + SQLCipher with Android Keystore key wrapping.</span></div>
+          <div class="bento"><strong>Open license</strong><span>Apache License 2.0 on GitHub.</span></div>
+        </div>
+      </section>
+
+      <section class="band" style="border-top:0">
+        <div class="band-head reveal">
+          <h2>Why it exists</h2>
+          <p>Tracking expenses across Indian bank SMS and credit cards should not require uploading financial history to someone else's cloud.</p>
+        </div>
+        <div class="prose reveal" style="max-width:68ch">
+          <p>mizuq takes its name from 水 (mizu, water) — calm, quiet, and transparent. It combines automatic message parsing with fast manual entry, Ivy-style multi-account balances, real credit card billing cycles, and clean statistics that run entirely on your handset.</p>
+          <p>Advanced statistics (savings rate, month-over-month deltas, top places, weekday and hour patterns, trends, and recurring subscriptions) stay off by default until you turn them on in Statistics or Settings.</p>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="band-head reveal">
+          <h2>How the app is structured</h2>
+          <p>Clear module boundaries keep business logic pure, database access isolated, and network code completely separated from the core APK.</p>
+        </div>
+        <div class="modules-grid reveal">
+          <div class="bento">
+            <h3><code>:domain</code></h3>
+            <p>Pure Kotlin/JVM module with zero Android dependencies. Holds money arithmetic in exact <code>Long</code> paise, RE2/J parsing, merchant normalization, deduplication, categorization, recurring detection, and statistics.</p>
+          </div>
+          <div class="bento">
+            <h3><code>:data</code></h3>
+            <p>Room database on SQLCipher, DAOs, repositories, Keystore AES-256-GCM key protection, passphrase-encrypted <code>.mizuqbak</code> backup crypto, and CSV export with formula neutralization.</p>
+          </div>
+          <div class="bento">
+            <h3><code>:sms</code></h3>
+            <p>Broadcast receiver, inbox importer, reconciler, and bank sender allowlist. Discards raw message text immediately after extracting structured fields and a SHA-256 hash.</p>
+          </div>
+          <div class="bento">
+            <h3><code>:app</code></h3>
+            <p>Jetpack Compose UI using the Modular Bento Dashboard, Paper and Dark themes with matching launcher icons, water-ripple transitions, and optional Android 13+ AGSL liquid glass.</p>
+          </div>
+          <div class="bento" style="grid-column:1 / -1">
+            <h3><code>:gmail-addon</code> (optional separate APK)</h3>
+            <p>Isolated companion app (<code>com.mizuq.addon.gmail</code>) with read-only Gmail access (<code>gmail.readonly</code>) and SPF/DKIM/DMARC sender checks. Transfers extracted entries locally over a signature-protected <code>ContentProvider</code> (<code>com.mizuq.permission.GMAIL_ADDON_IPC</code>).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="band-head reveal">
+          <h2>What is stored vs discarded</h2>
+          <p>Every field written to the local encrypted database serves a ledger feature you can inspect or delete.</p>
+        </div>
+        <div class="bento reveal" style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr><th>Data item</th><th>Stored locally?</th><th>Sent off device?</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Structured transactions (amount, date, merchant, category)</td><td>Yes (SQLCipher)</td><td>No</td></tr>
+              <tr><td>Last 4 digits of account / card</td><td>Yes (optional)</td><td>No</td></tr>
+              <tr><td>SHA-256 <code>rawTextHash</code> for deduplication</td><td>Yes</td><td>No</td></tr>
+              <tr><td>Raw SMS body or email HTML / subject</td><td><strong>Never</strong></td><td>No</td></tr>
+              <tr><td>OTPs, PINs, CVVs, full card or account numbers</td><td><strong>Never</strong></td><td>No</td></tr>
+              <tr><td>Google OAuth access or refresh tokens</td><td><strong>Never</strong></td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="two-col reveal">
+          <div class="bento">
+            <h3>Verified releases &amp; source</h3>
+            <p>Every build runs Spotless, Detekt, Android Lint, domain tests, parser corpus evaluation, and a merged-manifest permission check ensuring the core app stays offline.</p>
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="ts-button" href="https://github.com/i-osho/mizuq/releases">Releases</a>
+              <a class="btn-ghost" href="https://github.com/i-osho/mizuq">GitHub</a>
+            </div>
+          </div>
+          <div class="bento">
+            <h3>Feedback &amp; contributions</h3>
+            <p>Found a bank message template that did not parse, a bug, or a feature idea? Open an issue or pull request on GitHub (please anonymize any sample SMS before sharing).</p>
+            <div class="hero-actions" style="margin-top:18px">
+              <a class="btn-ghost" href="https://github.com/i-osho/mizuq/issues">Open an issue</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <span>© 2026 mizuq · Apache-2.0</span>
+      <div class="foot-links">
+        <a href="/about">About</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/tos">Terms of Service</a>
+        <a href="https://github.com/i-osho/mizuq">GitHub</a>
+        <a href="https://github.com/i-osho/mizuq/issues">Issues</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/site/mizuq.js" defer></script>
+</body>
+</html>
