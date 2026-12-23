@@ -47,5 +47,5 @@ flowchart TD
 
 - Single `MainActivity` extending `FragmentActivity` (for `BiometricPrompt` app lock) with reactive `FLAG_SECURE`.
 - Top-level shell (`MizuqRoute.kt`) hosts a 5-page `HorizontalPager` (`home`, `accounts`, `transactions`, `stats`, `settings`) synchronized with the floating icon pill navbar, centered lowercase top bar (transparent `水` mark on `home`), Inbox dot badge, and quick-add FAB (`home` and `transactions` only).
-- Modular Bento Dashboard (`BentoPrimitives.kt`, `WalletAccountCard.kt`) uses the Ink + Jade/Vermilion/Amber Gold palette with refined AGSL frosted Liquid Glass overlays (`LiquidGlass.kt`) and automatic highest display refresh rate.
+- Modular Bento Dashboard (`BentoPrimitives.kt`, `WalletAccountCard.kt`) uses the Ink + Jade/Vermilion/Amber Gold palette and automatic highest display refresh rate.
 - Theme switching (`System` / `Paper` / `Dark`) renders a `PixelCopy`-backed expanding water-ripple overlay (`WaterRippleThemeTransition.kt`) and syncs `.LauncherDark` / `.LauncherLight` launcher aliases when exiting the app.

@@ -37,7 +37,7 @@
 | :---: | :---: | :---: | :---: |
 | <img src="site/assets/screen-home-dark.png" width="210" alt="Home screen in Dark mode" /> | <img src="site/assets/screen-accounts-dark.png" width="210" alt="Accounts screen with credit card cycle" /> | <img src="site/assets/screen-tx-dark.png" width="210" alt="Transactions screen in Dark mode" /> | <img src="site/assets/screen-stats-dark.png" width="210" alt="Stats category donut screen" /> |
 
-| Home (Paper) | Accounts (Paper) | Stats · Flow & Recurring | Settings & Glass UI |
+| Home (Paper) | Accounts (Paper) | Stats · Flow & Recurring | Settings |
 | :---: | :---: | :---: | :---: |
 | <img src="site/assets/screen-home-paper.png" width="210" alt="Home screen in Paper mode" /> | <img src="site/assets/screen-accounts-paper.png" width="210" alt="Accounts screen in Paper mode" /> | <img src="site/assets/screen-flow-dark.png" width="210" alt="Monthly trend and recurring subscriptions" /> | <img src="site/assets/screen-settings-paper.png" width="210" alt="Settings screen with appearance thumbnails" /> |
 
@@ -55,14 +55,14 @@
 ### Installation notes
 - Install **`mizuq`** first; it runs completely offline on its own.
 - Only install **`mizuq Gmail Addon`** if you want optional email transaction alerts. Both APKs must come from the same release (shared signing certificate) so the signature-protected local IPC bridge (`com.mizuq.permission.GMAIL_ADDON_IPC`) can connect.
-- Requires **Android 8.0 (API 26)** or newer. Optical liquid-glass refraction uses AGSL `RuntimeShader` on **Android 13+ (API 33+)** with a frosted fallback on older releases.
+- Requires **Android 8.0 (API 26)** or newer.
 
 ---
 
 ## Features
 
 - **Offline core APK (`com.mizuq.app`):** declares zero network permissions — no cloud sync, no app accounts, no ads, no analytics, no telemetry.
-- **Modular Bento Dashboard:** **Ink + Jade & Vermilion + Amber Gold** palette across OLED **Dark** and warm washi **Paper** themes (plus System default), split rupee/paise typography, dynamic launcher icon switched on exit, water-ripple theme transition, floating icons-only pill navbar with swipe navigation, automatic highest display refresh rate, and opt-in **Glass UI** with real optical light refraction.
+- **Modular Bento Dashboard:** **Ink + Jade & Vermilion + Amber Gold** palette across OLED **Dark** and warm washi **Paper** themes (plus System default), split rupee/paise typography, dynamic launcher icon switched on exit, water-ripple theme transition, floating icons-only pill navbar with swipe navigation, and automatic highest display refresh rate.
 - **Multi-account ledger:** bank, cash, wallet, card, and **credit card** accounts with exact `Long` paise integer arithmetic, computed balances, and transfers.
 - **Credit card billing cycles:** configurable start day (1–28), resettable displayed cycle spend without deleting history, transfer-based bill repayments (never double-counted), due/overdue ribbons on Home & Accounts, and configurable repayment reminders (default 15 days after cycle end).
 - **Automatic SMS capture:** linear-time Google RE2/J bank templates match allowlisted headers strictly in memory (raw SMS text is never persisted). Supports credit-card keyword routing, single-bank fallback when account digits are missing, and grouped one-tap bulk linking in the Inbox.
@@ -90,7 +90,7 @@
 | `:domain` | Pure Kotlin/JVM module (explicit API mode): models, `Long` paise money math, credit card cycle logic, RE2/J parser, `SampleAnonymizer`, merchant normalizer, categorizer, recurring detection, statistics, backup codec, CSV exporter |
 | `:data` | Android library: Room **v3** + SQLCipher (`MIGRATION_1_2`, `MIGRATION_2_3`, covering index `idx_tx_stats_cover`), Keystore key wrapping, repositories, Lazysodium/JNA backup crypto |
 | `:sms` | Android library: `SmsReceiver`, batched `SmsInboxImporter`, `SmsIngestionCoordinator`, `JobScheduler` reconciler (`SmsReconcileJobService`) |
-| `:app` | Core offline Android app (`com.mizuq.app`, v`0.1.0`): Compose Modular Bento UI, ViewModels, Hilt wiring, AGSL liquid-glass shader, `HorizontalPager` navigation, signature-protected `GmailAddonBridgeProvider` |
+| `:app` | Core offline Android app (`com.mizuq.app`, v`0.1.0`): Compose Modular Bento UI, ViewModels, Hilt wiring, `HorizontalPager` navigation, signature-protected `GmailAddonBridgeProvider` |
 | `:gmail-addon` | Optional companion APK (`com.mizuq.addon.gmail`): `AuthorizationClient` (`gmail.readonly` only), HTTPS `gmail.googleapis.com` client, HTML-to-text, SPF/DKIM/DMARC check |
 | `:tools` | JVM tools: `:tools:evalCorpus` parser accuracy evaluator and synthetic data generator |
 | `rules/` | Data-driven bank rule files (Axis, HDFC, ICICI, Kotak, PNB, SBI, slice), `_reject.toml`, and `merchants.toml` |
