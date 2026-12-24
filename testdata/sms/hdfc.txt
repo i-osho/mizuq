@@ -1,0 +1,112 @@
+=== sample: hdfc_upi_01 ===
+sender: AD-HDFCBK
+received_at: 2026-12-15T10:20:00+05:30
+Sent Rs.245.00
+From HDFC Bank A/C *1234
+To DEMO COFFEE SHOP
+On 15/12/26
+Ref 400100000001
+Not You? Call 18000000001
+
+=== sample: hdfc_upi_02 ===
+sender: VM-HDFCBK-S
+received_at: 2026-12-16T18:45:00+05:30
+Sent INR 1,450.50
+From HDFC Bank A/C *2345
+To SAMPLE GROCER MART
+On 16/12/26
+Ref 400100000002
+
+=== sample: hdfc_upi_03 ===
+sender: JD-HDFCBK
+received_at: 2026-12-17T09:10:00+05:30
+Sent Rs. 99
+From HDFC Bank A/C **1234
+To MOCK TRANSIT CARD
+On 17/12/2026
+Ref 400100000003
+
+=== sample: hdfc_upi_neg ===
+sender: AD-HDFCBK
+received_at: 2026-12-17T09:15:00+05:30
+Payment of Rs.245.00 From HDFC Bank A/C *1234 To DEMO COFFEE SHOP failed due to insufficient balance.
+
+=== sample: hdfc_card_01 ===
+sender: VM-HDFCBK
+received_at: 2026-12-14T20:15:00+05:30
+Spent Rs.1,299.00 On HDFC Bank Card 4321 At ALPHA BOOKSTORE On 2026-12-14:20:14:55. Avl Lmt: Rs.50,000.00
+
+=== sample: hdfc_card_02 ===
+sender: AX-HDFCCC
+received_at: 2026-12-15T13:30:00+05:30
+Spent INR 350.75 On HDFC Bank Card XX4321 At TEST BAKERY On 15-12-26.
+
+=== sample: hdfc_card_03 ===
+sender: AD-HDFCBK
+received_at: 2026-12-16T11:05:00+05:30
+Spent Rs. 12,499 On HDFC Bank Card *4321 At SAMPLE ELECTRONICS On 2026-12-16.
+
+=== sample: hdfc_card_neg ===
+sender: AD-HDFCBK
+received_at: 2026-12-16T11:10:00+05:30
+Your credit limit on HDFC Bank Card 4321 can be enhanced. Apply now for a special offer!
+
+=== sample: hdfc_debit_01 ===
+sender: AD-HDFCBK
+received_at: 2026-12-10T12:00:00+05:30
+Rs. 2,500.00 debited from HDFC Bank A/c XX1234 on 10-12-26 towards MOCK UTILITY BILL Ref No 400100000011. Avl Bal: Rs. 25,000.00
+
+=== sample: hdfc_debit_02 ===
+sender: VM-HDFCBK
+received_at: 2026-12-11T14:20:00+05:30
+INR 500.00 has been debited from your A/c *1234 on 11-Dec-26 to DEMO PHARMACY. Avl Bal: INR 24,500.00
+
+=== sample: hdfc_debit_03 ===
+sender: JD-HDFCBK
+received_at: 2026-12-12T16:40:00+05:30
+Rs.1,00,000.00 debited from HDFC Bank A/c **2345 on 12/12/2026 for TEST RENT PAYMENT UPI Ref 400100000012
+
+=== sample: hdfc_debit_neg ===
+sender: AD-HDFCBK
+received_at: 2026-12-12T16:45:00+05:30
+Dear Customer, your A/c XX1234 available balance is Rs. 24,500.00 as on 12-12-26.
+
+=== sample: hdfc_credit_01 ===
+sender: AD-HDFCBK
+received_at: 2026-12-01T10:00:00+05:30
+Rs. 55,000.00 credited to HDFC Bank A/c XX1234 on 01-12-26 by TEST EMPLOYER LTD Ref No 400100000021. Avl Bal: Rs. 80,000.00
+
+=== sample: hdfc_credit_02 ===
+sender: VM-HDFCBK
+received_at: 2026-12-05T15:30:00+05:30
+INR 1,200.50 has been credited to your A/c *1234 on 05-Dec-26 from DEMO FRIEND. Avl Bal: Rs. 81,200.50
+
+=== sample: hdfc_credit_03 ===
+sender: JD-HDFCBK
+received_at: 2026-12-08T19:00:00+05:30
+Rs.750.00 credited to HDFC Bank A/c **2345 on 08/12/2026 from MOCK CASHBACK Ref 400100000022
+
+=== sample: hdfc_credit_neg ===
+sender: AD-HDFCBK
+received_at: 2026-12-08T19:05:00+05:30
+123456 is your OTP for HDFC Bank NetBanking login. Do not share with anyone.
+
+=== sample: hdfc_deposited_01 ===
+sender: VM-HDFCBK-S
+received_at: 2026-12-19T09:00:00+05:30
+Update! INR 85,000.00 deposited in HDFC Bank A/c XX1234 on 19-Dec-26 by DEMO EMPLOYER.
+
+=== sample: hdfc_deposited_02 ===
+sender: AX-HDFCBK-S
+received_at: 2026-12-19T11:30:00+05:30
+Rs. 1,500.00 deposited into HDFC Bank account *1234 on 19/12/26 from SAMPLE REFUND Ref 400100000031.
+
+=== sample: hdfc_deposited_03 ===
+sender: AD-HDFCBK-T
+received_at: 2026-12-19T14:00:00+05:30
+INR 450.25 has been deposited in account XX1234 on 19-12-26 for TEST BONUS. Avl Bal: INR 90,000.00
+
+=== sample: hdfc_deposited_neg ===
+sender: AD-HDFCBK-S
+received_at: 2026-12-19T14:05:00+05:30
+Your HDFC Bank A/c XX1234 statement is generated. Payment due on 05-01-27.

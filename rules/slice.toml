@@ -1,0 +1,85 @@
+id = "slice"
+sender_patterns = [
+    "^(?:[A-Z]{2}-)?SLICE[A-Z0-9]{0,3}(?:-[A-Z0-9]+)?$",
+    "^(?:[A-Z]{2}-)?SLCB[A-Z0-9]{0,2}(?:-[A-Z0-9]+)?$",
+    "^(?:[A-Z]{2}-)?SLCSFB(?:-[A-Z0-9]+)?$",
+    "^(?:[A-Z]{2}-)?NESFB[A-Z0-9]{0,2}(?:-[A-Z0-9]+)?$",
+]
+email_senders = ["alerts@slice.bank.example", "noreply@sliceit.example", "alerts@slicebank.com", "noreply@sliceit.com"]
+
+[[templates]]
+name = "upi_debit_sfb_alt_ref"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:A/[Cc]|account)\s+(?:no\.?\s*)?(?:X+|\*+)?(?P<account>\d{4})\s+debited\s+by\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})(?:\s+\d{2}:\d{2}(?::\d{2})?)?(?:\s+by\s+UPI|\s+via\s+UPI)?\s+(?:to|trf\s+to)\s+(?P<merchant>[^.\n]+?)\s+Ref(?:\s+No\.?)?\s*[:\-]?\s*(?P<ref>[A-Za-z0-9]{9,18})(?:\.\s*(?:Avl|Available)\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "upi_debit_sfb_alt"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:A/[Cc]|account)\s+(?:no\.?\s*)?(?:X+|\*+)?(?P<account>\d{4})\s+debited\s+by\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})(?:\s+\d{2}:\d{2}(?::\d{2})?)?(?:\s+by\s+UPI|\s+via\s+UPI)?\s+(?:to|trf\s+to)\s+(?P<merchant>[^.\n]+?)(?:\.\s*(?:Avl|Available)\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*)|\.|\s*$)'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "upi_credit_sfb_alt_ref"
+channel = "sms"
+direction = "credit"
+pattern = '''(?is)(?:A/[Cc]|account)\s+(?:no\.?\s*)?(?:X+|\*+)?(?P<account>\d{4})\s+credited\s+by\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})(?:\s+\d{2}:\d{2}(?::\d{2})?)?(?:\s+by\s+UPI|\s+via\s+UPI)?\s+(?:from|by)\s+(?P<merchant>[^.\n]+?)\s+Ref(?:\s+No\.?)?\s*[:\-]?\s*(?P<ref>[A-Za-z0-9]{9,18})(?:\.\s*(?:Avl|Available)\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "upi_credit_sfb_alt"
+channel = "sms"
+direction = "credit"
+pattern = '''(?is)(?:A/[Cc]|account)\s+(?:no\.?\s*)?(?:X+|\*+)?(?P<account>\d{4})\s+credited\s+by\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})(?:\s+\d{2}:\d{2}(?::\d{2})?)?(?:\s+by\s+UPI|\s+via\s+UPI)?\s+(?:from|by)\s+(?P<merchant>[^.\n]+?)(?:\.\s*(?:Avl|Available)\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*)|\.|\s*$)'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "upi_debit_email"
+channel = "email"
+direction = "debit"
+pattern = '''(?is)(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+(?:has\s+been\s+)?debited\s+from\s+(?:your\s+)?(?:slice|NESFB)(?:\s+(?:small\s+finance\s+)?bank|\s+savings)?\s+(?:A/[Cc]|account)\s+(?:ending\s+)?(?:X+|\*+)?(?P<account>\d{4}).*?(?:to|towards)\s+(?P<merchant>[^.\n]+?)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})(?:.*?(?:UPI\s+)?Ref(?:\s+No\.?)?\s*[:\-]?\s*(?P<ref>[A-Za-z0-9]{9,18}))?'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "upi_debit"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+(?:your\s+)?(?:slice|NESFB)\s+(?:bank\s+)?A/[Cc]\s+(?:X+|\*+)?(?P<account>\d{4})\s+via\s+UPI\s+to\s+(?P<merchant>.+?)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})\.\s*(?:UPI\s+)?Ref(?:\s+No\.?)?\s*[:\-]?\s*(?P<ref>[A-Za-z0-9]{9,18})'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "account_debit"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+debited\s+from\s+(?:your\s+)?(?:slice|NESFB)(?:\s+savings)?\s+A/[Cc]\s+(?:X+|\*+)?(?P<account>\d{4})\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})\s+(?:towards|to|for)\s+(?P<merchant>[^.\n]+?)\.(?:\s*Ref(?:\s+No\.?)?\s*[:\-]?\s*(?P<ref>[A-Za-z0-9]{9,18})\.?)?(?:\s*(?:Avl|Available)\s+Bal(?:ance)?[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "account_credit"
+channel = "sms"
+direction = "credit"
+pattern = '''(?is)(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+credited\s+to\s+(?:your\s+)?(?:slice|NESFB)(?:\s+savings)?\s+A/[Cc]\s+(?:X+|\*+)?(?P<account>\d{4})\s+from\s+(?P<merchant>.+?)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})\.(?:\s*(?:UPI\s+)?Ref(?:\s+No\.?)?\s*[:\-]?\s*(?P<ref>[A-Za-z0-9]{9,18})\.?)?(?:\s*(?:Avl|Available)\s+Bal(?:ance)?[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "card_spend_amount_first_ref"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+spent\s+on\s+(?:your\s+)?(?:slice\s+)?(?:credit\s+|debit\s+)?card\s+(?:X+|\*+)?(?P<account>\d{3,4})\s+at\s+(?P<merchant>[^(\n.]+?)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})\s*\((?:UPI\s+)?Ref(?:\s+No\.?)?\s*[:\-]?\s*(?P<ref>[A-Za-z0-9]{9,18})\)'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "card_spend_amount_first"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+spent\s+on\s+(?:your\s+)?(?:slice\s+)?(?:credit\s+|debit\s+)?card\s+(?:X+|\*+)?(?P<account>\d{3,4})\s+at\s+(?P<merchant>[^(\n.]+?)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})(?:\s*\.|\s+Avl|\s*-\s*slice|\s*$)'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]
+
+[[templates]]
+name = "card_spend"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)You\s+spent\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?:your\s+)?slice\s+card\s+(?:X+|\*+)?(?P<account>\d{4})\s+at\s+(?P<merchant>.+?)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4}|\d{2}/\d{2}/\d{2,4})(?:\s*\.|\s+Avl|\s*$)'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy", "dd/MM/yy", "dd/MM/yyyy"]

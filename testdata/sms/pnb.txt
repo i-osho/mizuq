@@ -1,0 +1,59 @@
+=== sample: pnb_upi_01 ===
+sender: AD-PNBSMS
+received_at: 2026-12-10T10:00:00+05:30
+A/c XX1122 debited by Rs. 215.00 on 10-12-26 via UPI to DEMO DAIRY Ref No 400600000001.
+
+=== sample: pnb_upi_02 ===
+sender: VM-PNBSMS-S
+received_at: 2026-12-11T15:20:00+05:30
+A/C *1122 debited by INR 1,050.50 on 11-12-26 via UPI to SAMPLE VEGGIES Ref No. 400600000002
+
+=== sample: pnb_upi_03 ===
+sender: JD-PNBBNK
+received_at: 2026-12-12T18:10:00+05:30
+A/c XXX1122 debited by Rs.75 on 12-12-2026 via UPI to MOCK SNACKS Ref No 400600000003.
+
+=== sample: pnb_upi_neg ===
+sender: AD-PNBSMS
+received_at: 2026-12-12T18:15:00+05:30
+Your A/c XX1122 balance enquiry: Rs. 19,000.00.
+
+=== sample: pnb_debit_01 ===
+sender: AD-PNBSMS
+received_at: 2026-12-13T12:00:00+05:30
+Your A/c XX1122 is debited with Rs. 3,000.00 on 13-12-26 for ALPHA ATM. Avl Bal: Rs. 16,000.00
+
+=== sample: pnb_debit_02 ===
+sender: VM-PNBSMS
+received_at: 2026-12-14T16:30:00+05:30
+Your A/c *1122 is debited with INR 450.25 on 14-12-26 for DEMO BOOKS.
+
+=== sample: pnb_debit_03 ===
+sender: AX-PNBBNK
+received_at: 2026-12-15T19:00:00+05:30
+Your A/c XXX1122 is debited with Rs. 1,200 on 15-12-2026 for TEST REPAIR. Avl Bal: Rs. 14,349.75
+
+=== sample: pnb_debit_neg ===
+sender: AD-PNBSMS
+received_at: 2026-12-15T19:10:00+05:30
+Your MPIN has been changed for PNB mobile banking.
+
+=== sample: pnb_credit_01 ===
+sender: AD-PNBSMS
+received_at: 2026-12-01T13:00:00+05:30
+Your A/c XX1122 is credited with Rs. 18,000.00 on 01-12-26 by DEMO STIPEND. Avl Bal: Rs. 32,349.75
+
+=== sample: pnb_credit_02 ===
+sender: VM-PNBSMS
+received_at: 2026-12-05T10:15:00+05:30
+Your A/c *1122 is credited with INR 250.50 on 05-12-26 by SAMPLE INTEREST.
+
+=== sample: pnb_credit_03 ===
+sender: JD-PNBSMS
+received_at: 2026-12-08T14:40:00+05:30
+Your A/c XXX1122 is credited with Rs. 600 on 08-12-2026 by TEST VENDOR. Avl Bal: Rs. 33,200.25
+
+=== sample: pnb_credit_neg ===
+sender: AD-PNBSMS
+received_at: 2026-12-08T14:50:00+05:30
+KYC update pending for your A/c XX1122. Please visit branch.

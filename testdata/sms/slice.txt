@@ -1,0 +1,139 @@
+=== sample: slice_upi_01 ===
+sender: AD-SLICEB-S
+received_at: 2026-12-10T10:15:00+05:30
+Rs. 275.00 debited from your slice A/c XX1234 via UPI to DEMO CAFE on 10-12-26. Ref 400700000001.
+
+=== sample: slice_upi_02 ===
+sender: VM-NESFBK
+received_at: 2026-12-11T14:20:00+05:30
+INR 1,240.50 debited from NESFB bank A/c *1234 via UPI to SAMPLE GROCER on 11-Dec-26. UPI Ref 400700000002
+
+=== sample: slice_upi_03 ===
+sender: JD-SLCBK-S
+received_at: 2026-12-12T18:05:00+05:30
+Rs. 99 debited from your slice A/c X1234 via UPI to MOCK TRANSIT on 12/12/2026. Ref No: 400700000003
+
+=== sample: slice_upi_neg ===
+sender: AD-SLICEB-S
+received_at: 2026-12-12T18:10:00+05:30
+Your UPI transaction of Rs. 275.00 on slice A/c XX1234 has been declined due to insufficient funds.
+
+=== sample: slice_debit_01 ===
+sender: AD-SLICEB
+received_at: 2026-12-13T09:00:00+05:30
+INR 650.00 debited from slice savings A/c XX1234 on 13-12-26 towards TEST UTILITY. Avl Bal: Rs. 12,350.00
+
+=== sample: slice_debit_02 ===
+sender: VM-SLICEB-S
+received_at: 2026-12-14T11:30:00+05:30
+Rs. 1,999.00 debited from your slice A/c *1234 on 14-Dec-26 towards ALPHA CLOUD. Ref 400700000011.
+
+=== sample: slice_debit_03 ===
+sender: AX-NESFB-S
+received_at: 2026-12-15T15:45:00+05:30
+Rs. 320.25 debited from your NESFB savings A/c XX1234 on 15/12/26 for DEMO PHARMACY. Avl Bal Rs. 10,029.75
+
+=== sample: slice_debit_neg ===
+sender: AD-SLICEB
+received_at: 2026-12-15T15:50:00+05:30
+Your slice savings statement is generated for Dec 2026. Payment due on 05-01-27.
+
+=== sample: slice_credit_01 ===
+sender: AD-SLICEB-S
+received_at: 2026-12-01T11:00:00+05:30
+Rs. 15,000.00 credited to your slice A/c XX1234 from SAMPLE EMPLOYER on 01-12-26. Ref 400700000021. Avl Bal: Rs. 25,000.00
+
+=== sample: slice_credit_02 ===
+sender: VM-SLICEB
+received_at: 2026-12-05T16:10:00+05:30
+INR 450.50 credited to slice savings A/c *1234 from DEMO FRIEND on 05-Dec-26. UPI Ref 400700000022.
+
+=== sample: slice_credit_03 ===
+sender: JD-NESFBK-S
+received_at: 2026-12-09T19:00:00+05:30
+Rs. 1,200 credited to your NESFB A/c X1234 from MOCK REFUND on 09/12/2026.
+
+=== sample: slice_credit_neg ===
+sender: AD-SLICEB-S
+received_at: 2026-12-09T19:05:00+05:30
+Use 654321 as your OTP for slice app login. Do not share with anyone.
+
+=== sample: slice_card_01 ===
+sender: VM-SLICEB
+received_at: 2026-12-16T20:00:00+05:30
+You spent Rs. 899.00 on your slice card XX4321 at MOCK CAFE on 16-Dec-26.
+
+=== sample: slice_card_02 ===
+sender: AD-SLICEB-S
+received_at: 2026-12-17T12:15:00+05:30
+You spent INR 2,499.50 on slice card *4321 at SAMPLE STORE on 17-12-26. Avl Lmt: Rs. 45,000.00
+
+=== sample: slice_card_03 ===
+sender: AX-SLICEP
+received_at: 2026-12-18T17:30:00+05:30
+You spent Rs. 150 on your slice card XX4321 at DEMO BAKERY on 18/12/2026.
+
+=== sample: slice_card_neg ===
+sender: AD-SLICEP-P
+received_at: 2026-12-18T17:35:00+05:30
+Pre-approved credit limit increase on your slice card XX4321. Apply now!
+
+=== sample: slice_sfb_upi_debit_01 ===
+sender: AD-SLICESFB-S
+received_at: 2026-12-19T10:12:00+05:30
+A/c XX1234 debited by Rs 240.00 on 19-12-26 10:12 by UPI to demo@merchant Ref 400700000031. Avl Bal Rs 9,500.00
+
+=== sample: slice_sfb_upi_debit_02 ===
+sender: SLICEIT
+received_at: 2026-12-19T12:45:00+05:30
+A/c *1234 debited by INR 1,100.50 on 19-Dec-26 via UPI to SAMPLE STORE Ref No: 400700000032.
+
+=== sample: slice_sfb_upi_debit_03 ===
+sender: JM-SLCSFB-S
+received_at: 2026-12-19T18:20:00+05:30
+account XX1234 debited by ₹55.00 on 19/12/2026 to MOCK CHAI Ref 400700000033
+
+=== sample: slice_sfb_upi_debit_neg ===
+sender: AD-SLICESFB-S
+received_at: 2026-12-19T18:25:00+05:30
+Your debit failed for A/c XX1234 due to insufficient balance.
+
+=== sample: slice_sfb_upi_credit_01 ===
+sender: AD-SLICESFB-S
+received_at: 2026-12-20T09:10:00+05:30
+A/c XX1234 credited by Rs 500.00 on 20-12-26 09:10 by UPI from friend@upi Ref 400700000041. Avl Bal Rs 10,000.00
+
+=== sample: slice_sfb_upi_credit_02 ===
+sender: SLICESFB
+received_at: 2026-12-20T11:05:00+05:30
+A/c *1234 credited by INR 2,250.25 on 20-Dec-26 via UPI from DEMO CLIENT Ref No: 400700000042.
+
+=== sample: slice_sfb_upi_credit_03 ===
+sender: VM-SLCBNK-S
+received_at: 2026-12-20T16:40:00+05:30
+account XX1234 credited by ₹120.00 on 20/12/2026 from MOCK REFUND Ref 400700000043
+
+=== sample: slice_sfb_upi_credit_neg ===
+sender: AD-SLICESFB-S
+received_at: 2026-12-20T16:45:00+05:30
+123456 is your OTP for A/c XX1234 login. Do not share.
+
+=== sample: slice_cc_spent_01 ===
+sender: VM-SLCBNK-S
+received_at: 2026-12-21T20:10:00+05:30
+Rs. 100.00 spent on your credit card XX1234 at DEMO MERCHANT on 21-Dec-26 (UPI Ref: 400700000051). Not you? Call 080-0000-0000 - slice
+
+=== sample: slice_cc_spent_02 ===
+sender: AD-SLCBNK-S
+received_at: 2026-12-21T21:00:00+05:30
+INR 1,499.50 spent on your credit card *4321 at SAMPLE BISTRO on 21-12-26 (Ref: 400700000052). - slice
+
+=== sample: slice_cc_spent_03 ===
+sender: VM-SLCBNK-S
+received_at: 2026-12-21T22:15:00+05:30
+₹250 spent on your slice credit card XX4321 at MOCK CAFE on 21/12/2026. - slice
+
+=== sample: slice_cc_spent_neg ===
+sender: VM-SLCBNK-S
+received_at: 2026-12-21T22:20:00+05:30
+Payment of Rs. 100.00 on your credit card XX1234 declined due to incorrect PIN. - slice

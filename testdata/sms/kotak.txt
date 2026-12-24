@@ -1,0 +1,79 @@
+=== sample: kotak_upi_01 ===
+sender: AD-KOTAKB
+received_at: 2026-12-10T13:00:00+05:30
+Sent Rs.520.00 from Kotak Bank A/c X9753 to DEMO BISTRO on 10-12-26. UPI Ref 400500000001.
+
+=== sample: kotak_upi_02 ===
+sender: VM-KOTAKB-S
+received_at: 2026-12-11T17:15:00+05:30
+Sent INR 1,300.50 from Kotak Bank A/C *9753 to SAMPLE BOOKSHOP on 11-12-26. UPI Ref 400500000002
+
+=== sample: kotak_upi_03 ===
+sender: JD-KOTAKM
+received_at: 2026-12-12T22:00:00+05:30
+Sent Rs. 150 from Kotak Bank A/c XX9753 to MOCK CAB on 12-12-2026. UPI Ref 400500000003.
+
+=== sample: kotak_upi_neg ===
+sender: AD-KOTAKB
+received_at: 2026-12-12T22:05:00+05:30
+Your UPI PIN has been reset successfully for Kotak Bank A/c X9753.
+
+=== sample: kotak_debit_01 ===
+sender: AD-KOTAKB
+received_at: 2026-12-13T11:00:00+05:30
+Rs. 1,750.00 debited from your Kotak Bank A/c X9753 on 13-Dec-26 towards ALPHA INSURANCE. Ref 400500000011. Avl Bal: Rs. 20,000.00
+
+=== sample: kotak_debit_02 ===
+sender: VM-KOTAKB
+received_at: 2026-12-14T14:30:00+05:30
+INR 499.00 debited from Kotak Bank A/C *9753 on 14-12-26 towards TEST CLOUD.
+
+=== sample: kotak_debit_03 ===
+sender: AX-KOTAKB
+received_at: 2026-12-15T16:45:00+05:30
+Rs. 2,100.75 debited from your Kotak Bank A/c XX9753 on 15-Dec-2026 towards DEMO SUBSCRIPTION. Avl Bal: Rs. 17,400.25
+
+=== sample: kotak_debit_neg ===
+sender: AD-KOTAKB
+received_at: 2026-12-15T16:50:00+05:30
+Your Kotak Bank statement is generated for Dec 2026. Payment due on 05-01-27.
+
+=== sample: kotak_credit_01 ===
+sender: AD-KOTAKB
+received_at: 2026-12-01T10:30:00+05:30
+Received Rs. 25,000.00 in your Kotak Bank A/c X9753 from SAMPLE EMPLOYER on 01-12-26. Ref 400500000021
+
+=== sample: kotak_credit_02 ===
+sender: VM-KOTAKB
+received_at: 2026-12-06T12:15:00+05:30
+Received INR 800.25 in Kotak Bank A/C *9753 from DEMO FRIEND on 06-Dec-26. UPI Ref 400500000022.
+
+=== sample: kotak_credit_03 ===
+sender: JD-KOTAKB
+received_at: 2026-12-08T18:45:00+05:30
+Received Rs. 1,450 in your Kotak Bank A/c XX9753 from TEST REFUND on 08-12-2026. UPI Ref 400500000023
+
+=== sample: kotak_credit_neg ===
+sender: AD-KOTAKB
+received_at: 2026-12-08T18:50:00+05:30
+Use 998877 as your OTP for Kotak NetBanking. Do not share.
+
+=== sample: kotak_card_01 ===
+sender: VM-KOTAKB
+received_at: 2026-12-16T20:15:00+05:30
+Txn of Rs. 950.00 done on your Kotak Card XX8642 at MOCK HOTEL on 16-Dec-26. Avl Lmt: Rs. 40,000.00
+
+=== sample: kotak_card_02 ===
+sender: AD-KOTAKB
+received_at: 2026-12-17T11:30:00+05:30
+Txn of INR 299.50 done on Kotak Card *8642 at ALPHA MUSIC on 17-12-26.
+
+=== sample: kotak_card_03 ===
+sender: AX-KOTAKB
+received_at: 2026-12-18T09:45:00+05:30
+Txn of Rs. 3,499 done on your Kotak Card XX8642 at DEMO MARKET on 18-Dec-2026.
+
+=== sample: kotak_card_neg ===
+sender: AD-KOTAKB
+received_at: 2026-12-18T09:50:00+05:30
+Your Kotak Card 8642 is eligible for a higher credit limit. Apply now!

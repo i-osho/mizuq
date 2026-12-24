@@ -1,0 +1,14 @@
+[
+  {"id": "pnb_upi_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 21500, "bank": "pnb", "accountTail": "1122", "merchantRaw": "DEMO DAIRY", "reference": "400600000001", "balancePaise": null},
+  {"id": "pnb_upi_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 105050, "bank": "pnb", "accountTail": "1122", "merchantRaw": "SAMPLE VEGGIES", "reference": "400600000002", "balancePaise": null},
+  {"id": "pnb_upi_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 7500, "bank": "pnb", "accountTail": "1122", "merchantRaw": "MOCK SNACKS", "reference": "400600000003", "balancePaise": null},
+  {"id": "pnb_upi_neg", "outcome": "IGNORED", "categoryHint": "balance"},
+  {"id": "pnb_debit_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 300000, "bank": "pnb", "accountTail": "1122", "merchantRaw": "ALPHA ATM", "reference": null, "balancePaise": 1600000},
+  {"id": "pnb_debit_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 45025, "bank": "pnb", "accountTail": "1122", "merchantRaw": "DEMO BOOKS", "reference": null, "balancePaise": null},
+  {"id": "pnb_debit_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 120000, "bank": "pnb", "accountTail": "1122", "merchantRaw": "TEST REPAIR", "reference": null, "balancePaise": 1434975},
+  {"id": "pnb_debit_neg", "outcome": "IGNORED", "categoryHint": "security_alert"},
+  {"id": "pnb_credit_01", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 1800000, "bank": "pnb", "accountTail": "1122", "merchantRaw": "DEMO STIPEND", "reference": null, "balancePaise": 3234975},
+  {"id": "pnb_credit_02", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 25050, "bank": "pnb", "accountTail": "1122", "merchantRaw": "SAMPLE INTEREST", "reference": null, "balancePaise": null},
+  {"id": "pnb_credit_03", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 60000, "bank": "pnb", "accountTail": "1122", "merchantRaw": "TEST VENDOR", "reference": null, "balancePaise": 3320025},
+  {"id": "pnb_credit_neg", "outcome": "IGNORED", "categoryHint": "promo"}
+]

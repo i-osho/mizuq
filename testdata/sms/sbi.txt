@@ -1,0 +1,79 @@
+=== sample: sbi_upi_01 ===
+sender: AD-SBIINB
+received_at: 2026-12-10T08:15:00+05:30
+Dear UPI user A/C X5678 debited by 180.0 on date 10Dec26 trf to DEMO TEA STALL Refno 400200000001. If not u? call 18000000002.
+
+=== sample: sbi_upi_02 ===
+sender: VM-SBIINB-S
+received_at: 2026-12-11T19:30:00+05:30
+Dear UPI user A/C XX5678 debited by Rs.1,250.75 on date 11Dec26 trf to ALPHA SUPERMARKET Refno 400200000002
+
+=== sample: sbi_upi_03 ===
+sender: JD-CBSSBI
+received_at: 2026-12-12T21:10:00+05:30
+Dear UPI user A/C X6789 debited by INR 499 on date 12Dec2026 trf to MOCK STREAMING Refno 400200000003
+
+=== sample: sbi_upi_neg ===
+sender: AD-SBIINB
+received_at: 2026-12-12T21:15:00+05:30
+Dear UPI user, your transaction failed due to incorrect PIN. Please retry.
+
+=== sample: sbi_debit_01 ===
+sender: AD-CBSSBI
+received_at: 2026-12-13T10:00:00+05:30
+Your A/C X5678 is debited by Rs. 5,000.00 on 13Dec26 towards SAMPLE ATM WDL. Avl Bal: Rs. 15,000.00
+
+=== sample: sbi_debit_02 ===
+sender: VM-SBIPSG
+received_at: 2026-12-14T11:30:00+05:30
+Your A/c XX5678 has been debited for INR 899.00 on 14-12-26 to DEMO TELECOM. Avl Bal: INR 14,101.00
+
+=== sample: sbi_debit_03 ===
+sender: AX-SBIINB
+received_at: 2026-12-15T15:00:00+05:30
+Your A/C *6789 is debited with Rs.2,100 on 15Dec2026 at TEST FUEL STATION.
+
+=== sample: sbi_debit_neg ===
+sender: AD-CBSSBI
+received_at: 2026-12-15T15:05:00+05:30
+Available balance in your A/C X5678 is Rs. 14,101.00 as on 15-12-26.
+
+=== sample: sbi_credit_01 ===
+sender: AD-CBSSBI
+received_at: 2026-12-01T09:00:00+05:30
+Your A/C X5678 is credited by Rs. 42,000.00 on 01Dec26 by DEMO PAYROLL Ref No 400200000011. Avl Bal: Rs. 56,101.00
+
+=== sample: sbi_credit_02 ===
+sender: VM-SBIINB
+received_at: 2026-12-04T17:45:00+05:30
+Your A/c XX5678 has been credited with INR 300.50 on 04-12-26 from SAMPLE REFUND. Avl Bal: Rs. 56,401.50
+
+=== sample: sbi_credit_03 ===
+sender: JD-CBSSBI
+received_at: 2026-12-07T14:20:00+05:30
+Your A/C *6789 is credited for Rs.1,500 on 07Dec2026 by TEST CLIENT Ref 400200000012
+
+=== sample: sbi_credit_neg ===
+sender: AD-SBIINB
+received_at: 2026-12-07T14:25:00+05:30
+Your OTP is 654321 for online transaction of Rs. 1,500.00. Do not share OTP.
+
+=== sample: sbi_card_01 ===
+sender: VM-SBICRD
+received_at: 2026-12-16T19:00:00+05:30
+Rs. 2,399.00 spent on your SBI Credit Card ending 3456 at ALPHA APPAREL on 16/12/26. Avl Limit: Rs. 47,601.00
+
+=== sample: sbi_card_02 ===
+sender: AD-SBICRD
+received_at: 2026-12-17T12:10:00+05:30
+INR 649.25 spent on SBI Credit Card ending XX3456 at MOCK DINER on 17-Dec-26.
+
+=== sample: sbi_card_03 ===
+sender: AX-SBICRD
+received_at: 2026-12-18T08:40:00+05:30
+Rs.1,199 spent on your SBI Credit Card ending *3456 at DEMO STORE on 18/12/2026.
+
+=== sample: sbi_card_neg ===
+sender: AD-SBICRD
+received_at: 2026-12-18T08:45:00+05:30
+Reminder: Total amount due on SBI Credit Card ending 3456 is Rs. 4,247.25. Payment due on 05-01-27.

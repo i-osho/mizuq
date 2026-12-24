@@ -1,0 +1,22 @@
+[
+  {"id": "hdfc_upi_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 24500, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "DEMO COFFEE SHOP", "reference": "400100000001", "balancePaise": null},
+  {"id": "hdfc_upi_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 145050, "bank": "hdfc", "accountTail": "2345", "merchantRaw": "SAMPLE GROCER MART", "reference": "400100000002", "balancePaise": null},
+  {"id": "hdfc_upi_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 9900, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "MOCK TRANSIT CARD", "reference": "400100000003", "balancePaise": null},
+  {"id": "hdfc_upi_neg", "outcome": "IGNORED", "categoryHint": "declined"},
+  {"id": "hdfc_card_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 129900, "bank": "hdfc", "accountTail": "4321", "merchantRaw": "ALPHA BOOKSTORE", "reference": null, "balancePaise": null},
+  {"id": "hdfc_card_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 35075, "bank": "hdfc", "accountTail": "4321", "merchantRaw": "TEST BAKERY", "reference": null, "balancePaise": null},
+  {"id": "hdfc_card_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 1249900, "bank": "hdfc", "accountTail": "4321", "merchantRaw": "SAMPLE ELECTRONICS", "reference": null, "balancePaise": null},
+  {"id": "hdfc_card_neg", "outcome": "IGNORED", "categoryHint": "promo"},
+  {"id": "hdfc_debit_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 250000, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "MOCK UTILITY BILL", "reference": "400100000011", "balancePaise": 2500000},
+  {"id": "hdfc_debit_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 50000, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "DEMO PHARMACY", "reference": null, "balancePaise": 2450000},
+  {"id": "hdfc_debit_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 10000000, "bank": "hdfc", "accountTail": "2345", "merchantRaw": "TEST RENT PAYMENT", "reference": "400100000012", "balancePaise": null},
+  {"id": "hdfc_debit_neg", "outcome": "IGNORED", "categoryHint": "balance"},
+  {"id": "hdfc_credit_01", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 5500000, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "TEST EMPLOYER LTD", "reference": "400100000021", "balancePaise": 8000000},
+  {"id": "hdfc_credit_02", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 120050, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "DEMO FRIEND", "reference": null, "balancePaise": 8120050},
+  {"id": "hdfc_credit_03", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 75000, "bank": "hdfc", "accountTail": "2345", "merchantRaw": "MOCK CASHBACK", "reference": "400100000022", "balancePaise": null},
+  {"id": "hdfc_credit_neg", "outcome": "IGNORED", "categoryHint": "otp"},
+  {"id": "hdfc_deposited_01", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 8500000, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "DEMO EMPLOYER", "reference": null, "balancePaise": null},
+  {"id": "hdfc_deposited_02", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 150000, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "SAMPLE REFUND", "reference": "400100000031", "balancePaise": null},
+  {"id": "hdfc_deposited_03", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 45025, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "TEST BONUS", "reference": null, "balancePaise": 9000000},
+  {"id": "hdfc_deposited_neg", "outcome": "IGNORED", "categoryHint": "statement"}
+]

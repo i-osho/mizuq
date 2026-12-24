@@ -1,0 +1,123 @@
+=== sample: axis_upi_p2m_01 ===
+sender: AD-AXISBK
+received_at: 2026-12-10T09:10:00+05:30
+INR 310.00 debited from A/c no. XX2468 10-12-26 at 09:09:42 IST
+UPI/P2M/400400000001/DEMO BAKERY
+Not you? SMS BLOCK
+
+=== sample: axis_upi_p2m_02 ===
+sender: VM-AXISBK-S
+received_at: 2026-12-11T14:22:00+05:30
+Rs. 1,120.50 debited from A/c no. *2468 on 11-12-26 at 14:21:05 IST
+UPI/P2A/400400000002/SAMPLE CONTACT
+
+=== sample: axis_upi_p2m_03 ===
+sender: AX-AXISBK
+received_at: 2026-12-12T20:05:00+05:30
+INR 75 debited from A/c no. XX2468 12-12-2026 at 20:04:10 IST
+UPI/P2M/400400000003/MOCK JUICE BAR
+
+=== sample: axis_upi_p2m_neg ===
+sender: AD-AXISBK
+received_at: 2026-12-12T20:10:00+05:30
+Your Axis Bank autopay mandate has been created for MOCK STREAMING.
+
+=== sample: axis_upi_to_01 ===
+sender: AD-AXISBK
+received_at: 2026-12-13T10:15:00+05:30
+INR 450.00 debited from A/c no. XX2468 on 13-12-26 at 10:14:30 IST to ALPHA HARDWARE. Ref: 400400000004
+
+=== sample: axis_upi_to_02 ===
+sender: JD-AXSBNK
+received_at: 2026-12-14T16:40:00+05:30
+Rs. 80.25 debited from A/c no. *2468 14-12-26 at 16:39:11 IST to DEMO STATIONERY.
+
+=== sample: axis_upi_to_03 ===
+sender: VM-AXISBK
+received_at: 2026-12-15T18:50:00+05:30
+INR 2,200 debited from A/c no. XX2468 on 15-12-2026 at 18:49:00 IST to SAMPLE CLINIC. Ref: 400400000005
+
+=== sample: axis_upi_to_neg ===
+sender: AD-AXISBK
+received_at: 2026-12-15T19:00:00+05:30
+Debit failed for INR 2,200.00 on A/c no. XX2468 due to insufficient balance.
+
+=== sample: axis_debit_01 ===
+sender: AD-AXISBK
+received_at: 2026-12-16T08:00:00+05:30
+Debit INR 1,500.00 A/c no. XX2468 on 16-12-26 07:59:10 Info: TEST WATER BILL. Ref: 400400000011. Avl Bal: INR 30,000.00
+
+=== sample: axis_debit_02 ===
+sender: VM-AXISBK
+received_at: 2026-12-17T09:00:00+05:30
+Debit Rs. 600.00 A/c no. *2468 on 17-12-26 DEMO LAUNDRY. Avl Bal: Rs. 29,400.00
+
+=== sample: axis_debit_03 ===
+sender: AX-AXISBK
+received_at: 2026-12-18T11:30:00+05:30
+Debit INR 3,750.50 A/c no. XX2468 on 18-12-2026 Info MOCK GYM FEE.
+
+=== sample: axis_debit_neg ===
+sender: AD-AXISBK
+received_at: 2026-12-18T11:35:00+05:30
+Avl Bal for your A/c XX2468 is INR 25,649.50.
+
+=== sample: axis_credit_01 ===
+sender: AD-AXISBK
+received_at: 2026-12-01T12:00:00+05:30
+INR 48,000.00 credited to A/c no. XX2468 on 01-12-26 by DEMO COMPANY. Ref: 400400000021. Avl Bal: INR 73,649.50
+
+=== sample: axis_credit_02 ===
+sender: VM-AXISBK
+received_at: 2026-12-05T15:10:00+05:30
+Rs. 900.00 credited to A/c *2468 on 05-12-26 from SAMPLE CASHBACK.
+
+=== sample: axis_credit_03 ===
+sender: AX-AXSBNK
+received_at: 2026-12-09T17:20:00+05:30
+INR 1,250.25 credited to A/c no. XX2468 on 09-12-2026 Info: TEST DIVIDEND. Avl Bal: INR 75,799.75
+
+=== sample: axis_credit_neg ===
+sender: AD-AXISBK
+received_at: 2026-12-09T17:30:00+05:30
+Your OTP for Axis Bank login is 112233. Valid for 5 minutes.
+
+=== sample: axis_card_01 ===
+sender: VM-AXISBK
+received_at: 2026-12-14T21:00:00+05:30
+INR 1,899.00 spent on your Axis Bank Card no. XX1357 at ALPHA ELECTRONICS on 14-12-26 Avl Lmt: INR 65,000.00
+
+=== sample: axis_card_02 ===
+sender: AD-AXISBK
+received_at: 2026-12-15T12:30:00+05:30
+Rs. 275.50 spent on Axis Bank Card no. *1357 at MOCK BURGER on 15-12-26.
+
+=== sample: axis_card_03 ===
+sender: AX-AXISBK
+received_at: 2026-12-16T18:00:00+05:30
+INR 4,999 spent on your Axis Bank Card no. XX1357 at DEMO FURNISH on 16-12-2026.
+
+=== sample: axis_card_neg ===
+sender: AD-AXISBK
+received_at: 2026-12-16T18:10:00+05:30
+Get up to 20% cashback on festive offer! Apply now for Axis Bank Card upgrade.
+
+=== sample: axis_via_p2m_01 ===
+sender: AD-AXISBK-S
+received_at: 2026-12-19T11:00:00+05:30
+INR 1,250.00 debited from A/c no. XXXX2468 on 19-DEC-26 via UPI/P2M/400400000031/DEMO STORE.
+
+=== sample: axis_via_p2m_02 ===
+sender: VM-AXISBK-S
+received_at: 2026-12-19T14:20:00+05:30
+Rs. 90.50 debited from A/c *2468 on 19-12-26 via UPI/P2A/400400000032/SAMPLE FRIEND
+
+=== sample: axis_via_p2m_03 ===
+sender: AX-AXSBNK
+received_at: 2026-12-19T19:00:00+05:30
+₹320 debited from A/c no. XX2468 on 19-Dec-2026 via UPI/P2M/400400000033/MOCK COFFEE.
+
+=== sample: axis_via_p2m_neg ===
+sender: AD-AXISBK-S
+received_at: 2026-12-19T19:05:00+05:30
+Autopay mandate created for A/c XX2468.

@@ -1,0 +1,18 @@
+[
+  {"id": "sbi_upi_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 18000, "bank": "sbi", "accountTail": "5678", "merchantRaw": "DEMO TEA STALL", "reference": "400200000001", "balancePaise": null},
+  {"id": "sbi_upi_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 125075, "bank": "sbi", "accountTail": "5678", "merchantRaw": "ALPHA SUPERMARKET", "reference": "400200000002", "balancePaise": null},
+  {"id": "sbi_upi_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 49900, "bank": "sbi", "accountTail": "6789", "merchantRaw": "MOCK STREAMING", "reference": "400200000003", "balancePaise": null},
+  {"id": "sbi_upi_neg", "outcome": "IGNORED", "categoryHint": "declined"},
+  {"id": "sbi_debit_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 500000, "bank": "sbi", "accountTail": "5678", "merchantRaw": "SAMPLE ATM WDL", "reference": null, "balancePaise": 1500000},
+  {"id": "sbi_debit_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 89900, "bank": "sbi", "accountTail": "5678", "merchantRaw": "DEMO TELECOM", "reference": null, "balancePaise": 1410100},
+  {"id": "sbi_debit_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 210000, "bank": "sbi", "accountTail": "6789", "merchantRaw": "TEST FUEL STATION", "reference": null, "balancePaise": null},
+  {"id": "sbi_debit_neg", "outcome": "IGNORED", "categoryHint": "balance"},
+  {"id": "sbi_credit_01", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 4200000, "bank": "sbi", "accountTail": "5678", "merchantRaw": "DEMO PAYROLL", "reference": "400200000011", "balancePaise": 5610100},
+  {"id": "sbi_credit_02", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 30050, "bank": "sbi", "accountTail": "5678", "merchantRaw": "SAMPLE REFUND", "reference": null, "balancePaise": 5640150},
+  {"id": "sbi_credit_03", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 150000, "bank": "sbi", "accountTail": "6789", "merchantRaw": "TEST CLIENT", "reference": "400200000012", "balancePaise": null},
+  {"id": "sbi_credit_neg", "outcome": "IGNORED", "categoryHint": "otp"},
+  {"id": "sbi_card_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 239900, "bank": "sbi", "accountTail": "3456", "merchantRaw": "ALPHA APPAREL", "reference": null, "balancePaise": null},
+  {"id": "sbi_card_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 64925, "bank": "sbi", "accountTail": "3456", "merchantRaw": "MOCK DINER", "reference": null, "balancePaise": null},
+  {"id": "sbi_card_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 119900, "bank": "sbi", "accountTail": "3456", "merchantRaw": "DEMO STORE", "reference": null, "balancePaise": null},
+  {"id": "sbi_card_neg", "outcome": "IGNORED", "categoryHint": "bill_reminder"}
+]

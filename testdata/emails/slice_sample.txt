@@ -1,0 +1,2 @@
+From: alerts@slice.bank.example
+INR 349.00 has been debited from your slice small finance bank account ending XX1234 towards DEMO STREAM on 20-12-26. Ref No: 400900000002.

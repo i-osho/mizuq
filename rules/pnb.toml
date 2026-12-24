@@ -1,0 +1,24 @@
+id = "pnb"
+sender_patterns = ["^[A-Z]{2}-PNBSMS(?:-[A-Z0-9]+)?$", "^[A-Z]{2}-PNBBNK(?:-[A-Z0-9]+)?$"]
+email_senders = ["alerts@pnb.example"]
+
+[[templates]]
+name = "upi_debit"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)A/[Cc]\s+(?:X+|\*+)?(?P<account>\d{4})\s+debited\s+by\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-\d{2}-\d{2,4})\s+via\s+UPI\s+to\s+(?P<merchant>.+?)\s+Ref\s+No\.?\s*(?P<ref>\d{9,16})'''
+date_formats = ["dd-MM-yy", "dd-MM-yyyy"]
+
+[[templates]]
+name = "account_debit"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)Your\s+A/[Cc]\s+(?:X+|\*+)?(?P<account>\d{4})\s+is\s+debited\s+with\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-\d{2}-\d{2,4})\s+for\s+(?P<merchant>[^.\n]+?)\.(?:\s*Avl\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MM-yy", "dd-MM-yyyy"]
+
+[[templates]]
+name = "account_credit"
+channel = "sms"
+direction = "credit"
+pattern = '''(?is)Your\s+A/[Cc]\s+(?:X+|\*+)?(?P<account>\d{4})\s+is\s+credited\s+with\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-\d{2}-\d{2,4})\s+by\s+(?P<merchant>[^.\n]+?)\.(?:\s*Avl\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MM-yy", "dd-MM-yyyy"]

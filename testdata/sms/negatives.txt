@@ -1,0 +1,73 @@
+=== sample: neg_otp_01 ===
+sender: AD-HDFCBK
+received_at: 2026-12-10T10:00:00+05:30
+482910 is your OTP for transaction of Rs. 5,000.00 at DEMO STORE. Do not share it.
+
+=== sample: neg_otp_02 ===
+sender: VM-SBIINB
+received_at: 2026-12-10T10:05:00+05:30
+One-Time Password is 918273 for login to Internet Banking. Valid for 3 mins.
+
+=== sample: neg_otp_03 ===
+sender: AX-ICICIB
+received_at: 2026-12-10T10:10:00+05:30
+OTP to complete your payment of INR 1,200.00 is 334455.
+
+=== sample: neg_promo_01 ===
+sender: AD-HDFCBK
+received_at: 2026-12-11T09:00:00+05:30
+Flat 25% off on dining with your HDFC card! Special offer valid till Sunday.
+
+=== sample: neg_promo_02 ===
+sender: VM-AXISBK
+received_at: 2026-12-11T09:30:00+05:30
+Pre-approved personal loan of Rs. 5,00,000 available instantly! Apply now.
+
+=== sample: neg_promo_03 ===
+sender: JD-KOTAKB
+received_at: 2026-12-11T10:00:00+05:30
+Your 1500 reward points will expire on 31-12-26. Redeem today!
+
+=== sample: neg_balance_01 ===
+sender: AD-HDFCBK
+received_at: 2026-12-12T08:00:00+05:30
+Available balance in your A/c XX1234 is Rs. 45,230.00 as on 12-12-26.
+
+=== sample: neg_balance_02 ===
+sender: VM-SBIINB
+received_at: 2026-12-12T08:15:00+05:30
+Dear Customer, Your A/c X5678 available balance is INR 12,340.50.
+
+=== sample: neg_bill_01 ===
+sender: AD-SBICRD
+received_at: 2026-12-13T09:00:00+05:30
+E-statement has been sent for card ending 3456. Minimum amount due Rs. 500.00.
+
+=== sample: neg_limit_01 ===
+sender: AX-ICICIC
+received_at: 2026-12-13T10:00:00+05:30
+Your credit limit on card XX8901 has been increased to Rs. 1,50,000.00.
+
+=== sample: neg_personal_01 ===
+sender: +919800000000
+received_at: 2026-12-14T18:00:00+05:30
+Hey, I sent Rs. 500 from HDFC Bank A/C *1234? No, let us split dinner tomorrow.
+
+=== sample: neg_unknown_sender_01 ===
+sender: AD-RANDOM
+received_at: 2026-12-14T18:10:00+05:30
+Sent Rs.245.00
+From HDFC Bank A/C *1234
+To DEMO COFFEE SHOP
+On 15/12/26
+Ref 400900000001
+
+=== sample: neg_debit_with_safety_footer_note ===
+sender: AD-HDFCBK
+received_at: 2026-12-15T10:25:00+05:30
+Sent Rs.320.00
+From HDFC Bank A/C *1234
+To DEMO NOODLE BAR
+On 15/12/26
+Ref 400100000099
+Never share OTP/PIN with anyone.

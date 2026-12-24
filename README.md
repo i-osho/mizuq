@@ -45,7 +45,7 @@
 
 ## Download
 
-> Signed APKs are published under [GitHub Releases](https://github.com/i-osho/mizuq/releases) once a release tag is cut.
+> Signed prerelease APKs (`v0.1.0-alpha.1`) are published under [GitHub Releases](https://github.com/i-osho/mizuq/releases).
 
 | App | Package | Purpose | Link |
 |---|---|---|---|

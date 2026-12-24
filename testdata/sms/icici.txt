@@ -1,0 +1,99 @@
+=== sample: icici_upi_01 ===
+sender: AX-ICICIB
+received_at: 2026-12-10T11:20:00+05:30
+ICICI Bank Acct XX7890 debited for Rs 420.00 on 10-Dec-26; DEMO GROCERY credited. UPI:400300000001.
+
+=== sample: icici_upi_02 ===
+sender: VM-ICICIB-S
+received_at: 2026-12-11T16:45:00+05:30
+ICICI Bank Acct XXX7890 debited for INR 1,850.50 on 11-Dec-26; SAMPLE PHARMACY credited. UPI: 400300000002
+
+=== sample: icici_upi_03 ===
+sender: AD-ICICIT
+received_at: 2026-12-12T08:30:00+05:30
+ICICI Bank Acct *7890 debited with Rs. 65 on 12-Dec-2026; MOCK METRO credited. UPI-400300000003.
+
+=== sample: icici_upi_neg ===
+sender: AX-ICICIB
+received_at: 2026-12-12T08:35:00+05:30
+Dear Customer, your ICICI Bank Acct XX7890 transaction was declined due to insufficient funds.
+
+=== sample: icici_debit_01 ===
+sender: AD-ICICIB
+received_at: 2026-12-13T15:00:00+05:30
+ICICI Bank Acct XX7890 debited for Rs 3,200.00 on 13-Dec-26 Info: TEST POWER BILL. Avl Bal: Rs 41,000.00
+
+=== sample: icici_debit_02 ===
+sender: VM-ICICIB
+received_at: 2026-12-14T19:15:00+05:30
+ICICI Bank Acct *7890 debited with INR 999.00 on 14-Dec-26 Info ALPHA BROADBAND.
+
+=== sample: icici_debit_03 ===
+sender: JD-ICICIB
+received_at: 2026-12-15T12:10:00+05:30
+ICICI Bank Acct XXX7890 debited for Rs.150.25 on 15-Dec-2026 Info: DEMO PARKING. Avl Bal: INR 39,850.75
+
+=== sample: icici_debit_neg ===
+sender: AD-ICICIB
+received_at: 2026-12-15T12:20:00+05:30
+New login detected on your ICICI mobile banking app. If not you, change password immediately.
+
+=== sample: icici_credit_01 ===
+sender: AD-ICICIB
+received_at: 2026-12-01T11:00:00+05:30
+ICICI Bank Acct XX7890 credited with Rs 60,000.00 on 01-Dec-26 from SAMPLE EMPLOYER. Avl Bal: Rs 99,850.75
+
+=== sample: icici_credit_02 ===
+sender: VM-ICICIB
+received_at: 2026-12-05T14:00:00+05:30
+ICICI Bank Acct *7890 credited for INR 500.00 on 05-Dec-26 from DEMO FRIEND. UPI:400300000011.
+
+=== sample: icici_credit_03 ===
+sender: AX-ICICIB
+received_at: 2026-12-09T20:00:00+05:30
+ICICI Bank Acct XXX7890 credited with Rs. 2,250.50 on 09-Dec-2026 from TEST REIMBURSE. UPI: 400300000012. Avl Bal: Rs 1,02,601.25
+
+=== sample: icici_credit_neg ===
+sender: AD-ICICIB
+received_at: 2026-12-09T20:10:00+05:30
+Your verification code is 887766 for linking your account. Never share it.
+
+=== sample: icici_card_01 ===
+sender: VM-ICICIC
+received_at: 2026-12-16T21:00:00+05:30
+INR 1,599.00 spent using ICICI Bank Card XX8901 on 16-Dec-26 at ALPHA CINEMA. Avl Limit: INR 88,401.00
+
+=== sample: icici_card_02 ===
+sender: AD-ICICIC
+received_at: 2026-12-17T13:15:00+05:30
+Rs 425.50 spent using ICICI Bank Card *8901 on 17-Dec-26 at DEMO CAFE.
+
+=== sample: icici_card_03 ===
+sender: AX-ICICIC
+received_at: 2026-12-18T10:30:00+05:30
+Rs. 7,890 spent using ICICI Bank Card XXX8901 on 18-Dec-2026 at SAMPLE TRAVEL.
+
+=== sample: icici_card_neg ===
+sender: AD-ICICIC
+received_at: 2026-12-18T10:40:00+05:30
+Congratulations! You are eligible for a pre-approved personal loan. Apply now.
+
+=== sample: icici_through_01 ===
+sender: AD-ICICIB-S
+received_at: 2026-12-19T08:00:00+05:30
+Acct XX123 debited with INR 500.00 on 19-Dec-26 through UPI-demo@upi (UPI Ref No 400300000031)
+
+=== sample: icici_through_02 ===
+sender: VM-ICICIT-S
+received_at: 2026-12-19T09:15:00+05:30
+ICICI Bank Acct XX7890 debited with Rs. 1,200.50 on 19-12-26 through UPI-SAMPLE (Ref 400300000032)
+
+=== sample: icici_through_03 ===
+sender: AX-ICICIB
+received_at: 2026-12-19T12:30:00+05:30
+Acct *456 debited for INR 80.00 on 19-Dec-2026 through UPI-MOCK (UPI Ref No 400300000033)
+
+=== sample: icici_through_neg ===
+sender: AD-ICICIB-S
+received_at: 2026-12-19T12:35:00+05:30
+Payment of Rs. 500.00 failed due to insufficient balance.

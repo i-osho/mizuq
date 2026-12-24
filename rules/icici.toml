@@ -1,0 +1,38 @@
+id = "icici"
+sender_patterns = ["^[A-Z]{2}-ICICIB(?:-[A-Z0-9]+)?$", "^[A-Z]{2}-ICICIT(?:-[A-Z0-9]+)?$", "^[A-Z]{2}-ICICIC(?:-[A-Z0-9]+)?$"]
+email_senders = ["alerts@icicibank.example"]
+
+[[templates]]
+name = "upi_through_debit"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:ICICI\s+Bank\s+)?Acct\s+(?:X+|\*+)?(?P<account>\d{3,4})\s+debited\s+(?:for|with)\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4}|\d{2}-\d{2}-\d{2,4})\s+through\s+(?P<merchant>[^()\n.]+?)\s*\((?:UPI\s+Ref\s+No\.?|Ref)\s*(?P<ref>[A-Za-z0-9]{9,18})\)'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy", "dd-MM-yy", "dd-MM-yyyy"]
+
+[[templates]]
+name = "upi_or_account_debit"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:ICICI\s+Bank\s+)?Acct\s+(?:X+|\*+)?(?P<account>\d{3,4})\s+debited\s+(?:for|with)\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4})\s*;\s*(?P<merchant>.+?)\s+credited\.\s*UPI\s*[:\-]\s*(?P<ref>\d{9,16})'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy"]
+
+[[templates]]
+name = "account_debit_general"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:ICICI\s+Bank\s+)?Acct\s+(?:X+|\*+)?(?P<account>\d{3,4})\s+debited\s+(?:for|with)\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4})\s+Info[:\s]+(?P<merchant>[^.\n]+?)\.(?:\s*Avl\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy"]
+
+[[templates]]
+name = "account_credit"
+channel = "sms"
+direction = "credit"
+pattern = '''(?is)(?:ICICI\s+Bank\s+)?Acct\s+(?:X+|\*+)?(?P<account>\d{3,4})\s+credited\s+(?:with|for)\s+(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4})\s+from\s+(?P<merchant>.+?)\.(?:\s*UPI\s*[:\-]\s*(?P<ref>\d{9,16})\.?)?(?:\s*Avl\s+Bal[:\s]*(?:Rs\.?|INR|₹)?\s*(?P<balance>[\d,]+\.?\d*))?'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy"]
+
+[[templates]]
+name = "card_spend"
+channel = "sms"
+direction = "debit"
+pattern = '''(?is)(?:Rs\.?|INR|₹)\s*(?P<amount>[\d,]+\.?\d*)\s+spent\s+using\s+ICICI\s+Bank\s+Card\s+(?:X+|\*+)?(?P<account>\d{4})\s+on\s+(?P<date>\d{2}-[A-Za-z]{3}-\d{2,4})\s+at\s+(?P<merchant>[^.\n]+?)(?:\.\s*Avl\s+Limit|\s*\.|\s*$)'''
+date_formats = ["dd-MMM-yy", "dd-MMM-yyyy"]

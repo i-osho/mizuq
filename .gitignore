@@ -1,0 +1,33 @@
+# Gradle & Build
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Signing & Secrets (never commit!)
+*.jks
+*.keystore
+*.p12
+*.pem
+*.env
+.env*
+google-services.json
+oauth-client*.json
+
+# Captures & temp
+*.hprof
+*.log
+hs_err_pid*
+replay_pid*
+captures/
+dist/
+*.apk
+*.aab
+
+# Generated synthetic data
+testdata/generated/

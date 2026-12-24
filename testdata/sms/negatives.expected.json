@@ -1,0 +1,15 @@
+[
+  {"id": "neg_otp_01", "outcome": "IGNORED", "categoryHint": "otp"},
+  {"id": "neg_otp_02", "outcome": "IGNORED", "categoryHint": "otp"},
+  {"id": "neg_otp_03", "outcome": "IGNORED", "categoryHint": "otp"},
+  {"id": "neg_promo_01", "outcome": "IGNORED", "categoryHint": "promo"},
+  {"id": "neg_promo_02", "outcome": "IGNORED", "categoryHint": "promo"},
+  {"id": "neg_promo_03", "outcome": "IGNORED", "categoryHint": "promo"},
+  {"id": "neg_balance_01", "outcome": "IGNORED", "categoryHint": "balance"},
+  {"id": "neg_balance_02", "outcome": "IGNORED", "categoryHint": "balance"},
+  {"id": "neg_bill_01", "outcome": "IGNORED", "categoryHint": "bill_reminder"},
+  {"id": "neg_limit_01", "outcome": "IGNORED", "categoryHint": "credit_limit"},
+  {"id": "neg_personal_01", "outcome": "UNRECOGNIZED", "categoryHint": "personal"},
+  {"id": "neg_unknown_sender_01", "outcome": "UNRECOGNIZED", "categoryHint": "unknown_sender"},
+  {"id": "neg_debit_with_safety_footer_note", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 32000, "bank": "hdfc", "accountTail": "1234", "merchantRaw": "DEMO NOODLE BAR", "reference": "400100000099", "balancePaise": null}
+]

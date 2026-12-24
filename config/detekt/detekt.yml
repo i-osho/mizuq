@@ -1,0 +1,47 @@
+complexity:
+  LongParameterList:
+    active: true
+    allowedFunctionParameters: 10
+    allowedConstructorParameters: 18
+  TooManyFunctions:
+    active: true
+    allowedFunctionsPerFile: 20
+    allowedFunctionsPerClass: 20
+    allowedFunctionsPerObject: 20
+  LongMethod:
+    active: true
+    allowedLines: 80
+  CyclomaticComplexMethod:
+    active: true
+    allowedComplexity: 18
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+    excludeCommentStatements: true
+  ReturnCount:
+    active: true
+    max: 5
+  ThrowsCount:
+    active: true
+    max: 4
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - reason: "Use RE2/J (com.google.re2j.Pattern) instead of java.util.regex for ReDoS safety."
+        value: "java.util.regex.Pattern.compile"
+      - reason: "Use explicit ZoneId parameter inside :domain."
+        value: "java.time.ZoneId.systemDefault"
+
+potential-bugs:
+  UnsafeCallOnNullableType:
+    active: true
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated:
+      - Composable

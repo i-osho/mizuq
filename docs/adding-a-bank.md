@@ -43,4 +43,4 @@ Use **Settings → SMS capture & allowlist → Report unparsed message** to past
 ./gradlew :domain:test :tools:evalCorpus
 ```
 
-Acceptance target: at least **95%** overall accuracy and **zero** false positives on OTP/promo/declined negatives (currently `133/133`, `100.0%`, `0` FP).
+Acceptance target: at least **95%** overall accuracy and **zero** false positives on OTP/promo/declined negatives (currently `149/149`, `100.0%`, `0` FP).

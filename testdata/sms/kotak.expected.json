@@ -1,0 +1,18 @@
+[
+  {"id": "kotak_upi_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 52000, "bank": "kotak", "accountTail": "9753", "merchantRaw": "DEMO BISTRO", "reference": "400500000001", "balancePaise": null},
+  {"id": "kotak_upi_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 130050, "bank": "kotak", "accountTail": "9753", "merchantRaw": "SAMPLE BOOKSHOP", "reference": "400500000002", "balancePaise": null},
+  {"id": "kotak_upi_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 15000, "bank": "kotak", "accountTail": "9753", "merchantRaw": "MOCK CAB", "reference": "400500000003", "balancePaise": null},
+  {"id": "kotak_upi_neg", "outcome": "IGNORED", "categoryHint": "security_alert"},
+  {"id": "kotak_debit_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 175000, "bank": "kotak", "accountTail": "9753", "merchantRaw": "ALPHA INSURANCE", "reference": "400500000011", "balancePaise": 2000000},
+  {"id": "kotak_debit_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 49900, "bank": "kotak", "accountTail": "9753", "merchantRaw": "TEST CLOUD", "reference": null, "balancePaise": null},
+  {"id": "kotak_debit_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 210075, "bank": "kotak", "accountTail": "9753", "merchantRaw": "DEMO SUBSCRIPTION", "reference": null, "balancePaise": 1740025},
+  {"id": "kotak_debit_neg", "outcome": "IGNORED", "categoryHint": "bill_reminder"},
+  {"id": "kotak_credit_01", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 2500000, "bank": "kotak", "accountTail": "9753", "merchantRaw": "SAMPLE EMPLOYER", "reference": "400500000021", "balancePaise": null},
+  {"id": "kotak_credit_02", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 80025, "bank": "kotak", "accountTail": "9753", "merchantRaw": "DEMO FRIEND", "reference": "400500000022", "balancePaise": null},
+  {"id": "kotak_credit_03", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 145000, "bank": "kotak", "accountTail": "9753", "merchantRaw": "TEST REFUND", "reference": "400500000023", "balancePaise": null},
+  {"id": "kotak_credit_neg", "outcome": "IGNORED", "categoryHint": "otp"},
+  {"id": "kotak_card_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 95000, "bank": "kotak", "accountTail": "8642", "merchantRaw": "MOCK HOTEL", "reference": null, "balancePaise": null},
+  {"id": "kotak_card_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 29950, "bank": "kotak", "accountTail": "8642", "merchantRaw": "ALPHA MUSIC", "reference": null, "balancePaise": null},
+  {"id": "kotak_card_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 349900, "bank": "kotak", "accountTail": "8642", "merchantRaw": "DEMO MARKET", "reference": null, "balancePaise": null},
+  {"id": "kotak_card_neg", "outcome": "IGNORED", "categoryHint": "promo"}
+]

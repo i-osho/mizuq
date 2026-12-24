@@ -1,0 +1,139 @@
+# Merchant normalization aliases and keyword categorization rules.
+# Patterns use RE2/J syntax (no lookahead, lookbehind, or backreferences).
+# Category IDs match BuiltinCategories in com.mizuq.domain.categorizer.
+
+[[aliases]]
+canonical = "Swiggy"
+default_category = "food"
+patterns = ['''(?i)^swiggy\b''', '''(?i)\bswiggy\s+instamart\b''']
+
+[[aliases]]
+canonical = "Zomato"
+default_category = "food"
+patterns = ['''(?i)^zomato\b''']
+
+[[aliases]]
+canonical = "Blinkit"
+default_category = "groceries"
+patterns = ['''(?i)^blinkit\b''', '''(?i)^grofers\b''']
+
+[[aliases]]
+canonical = "BigBasket"
+default_category = "groceries"
+patterns = ['''(?i)^big\s*basket\b''']
+
+[[aliases]]
+canonical = "Zepto"
+default_category = "groceries"
+patterns = ['''(?i)^zepto\b''']
+
+[[aliases]]
+canonical = "Amazon"
+default_category = "shopping"
+patterns = ['''(?i)^amazon(?:\s+pay|\s+in|\s+retail|\s+seller)?\b''']
+
+[[aliases]]
+canonical = "Flipkart"
+default_category = "shopping"
+patterns = ['''(?i)^flipkart\b''']
+
+[[aliases]]
+canonical = "Uber"
+default_category = "transport"
+patterns = ['''(?i)^uber(?:\s+india|\s+trip)?\b''']
+
+[[aliases]]
+canonical = "Ola"
+default_category = "transport"
+patterns = ['''(?i)^ola(?:\s+cabs|\s+money)?\b''']
+
+[[aliases]]
+canonical = "Rapido"
+default_category = "transport"
+patterns = ['''(?i)^rapido\b''']
+
+[[aliases]]
+canonical = "IRCTC"
+default_category = "travel"
+patterns = ['''(?i)^irctc\b''']
+
+[[aliases]]
+canonical = "Airtel"
+default_category = "bills"
+patterns = ['''(?i)^(?:bharti\s+)?airtel\b''']
+
+[[aliases]]
+canonical = "Jio"
+default_category = "bills"
+patterns = ['''(?i)^(?:reliance\s+)?jio\b''']
+
+[[aliases]]
+canonical = "Netflix"
+default_category = "subscriptions"
+patterns = ['''(?i)^netflix\b''']
+
+[[aliases]]
+canonical = "Spotify"
+default_category = "subscriptions"
+patterns = ['''(?i)^spotify\b''']
+
+[[aliases]]
+canonical = "Apollo Pharmacy"
+default_category = "health"
+patterns = ['''(?i)^apollo\s+pharmacy\b''']
+
+[[keywords]]
+category = "food"
+keywords = ["cafe", "coffee", "tea stall", "bakery", "restaurant", "bistro", "diner", "burger", "pizza", "biryani", "noodle"]
+
+[[keywords]]
+category = "groceries"
+keywords = ["grocery", "grocer", "supermarket", "veggies", "dairy", "kirana", "mart", "fresh"]
+
+[[keywords]]
+category = "transport"
+keywords = ["metro", "cab", "auto", "parking", "toll", "fastag", "fuel", "petrol", "diesel", "transit"]
+
+[[keywords]]
+category = "bills"
+keywords = ["electricity", "power bill", "water bill", "utility", "broadband", "telecom", "recharge", "gas bill"]
+
+[[keywords]]
+category = "health"
+keywords = ["pharmacy", "clinic", "hospital", "medical", "diagnostic", "lab"]
+
+[[keywords]]
+category = "entertainment"
+keywords = ["cinema", "movie", "theatre", "theater", "music", "gaming"]
+
+[[keywords]]
+category = "travel"
+keywords = ["hotel", "flight", "airline", "travel", "bus", "rail"]
+
+[[keywords]]
+category = "rent"
+keywords = ["rent"]
+
+[[keywords]]
+category = "subscriptions"
+keywords = ["subscription", "streaming", "cloud", "membership"]
+
+[[keywords]]
+category = "education"
+keywords = ["school", "college", "tuition", "course", "university", "bookstore", "books"]
+
+[[keywords]]
+category = "salary"
+keywords = ["salary", "payroll", "stipend"]
+
+[[keywords]]
+category = "refund"
+keywords = ["refund", "reimburse", "reversal"]
+
+[[keywords]]
+category = "cashback"
+keywords = ["cashback", "reward"]
+
+[[keywords]]
+category = "interest"
+keywords = ["interest", "dividend"]

@@ -1,0 +1,22 @@
+[
+  {"id": "icici_upi_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 42000, "bank": "icici", "accountTail": "7890", "merchantRaw": "DEMO GROCERY", "reference": "400300000001", "balancePaise": null},
+  {"id": "icici_upi_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 185050, "bank": "icici", "accountTail": "7890", "merchantRaw": "SAMPLE PHARMACY", "reference": "400300000002", "balancePaise": null},
+  {"id": "icici_upi_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 6500, "bank": "icici", "accountTail": "7890", "merchantRaw": "MOCK METRO", "reference": "400300000003", "balancePaise": null},
+  {"id": "icici_upi_neg", "outcome": "IGNORED", "categoryHint": "declined"},
+  {"id": "icici_debit_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 320000, "bank": "icici", "accountTail": "7890", "merchantRaw": "TEST POWER BILL", "reference": null, "balancePaise": 4100000},
+  {"id": "icici_debit_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 99900, "bank": "icici", "accountTail": "7890", "merchantRaw": "ALPHA BROADBAND", "reference": null, "balancePaise": null},
+  {"id": "icici_debit_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 15025, "bank": "icici", "accountTail": "7890", "merchantRaw": "DEMO PARKING", "reference": null, "balancePaise": 3985075},
+  {"id": "icici_debit_neg", "outcome": "IGNORED", "categoryHint": "security_alert"},
+  {"id": "icici_credit_01", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 6000000, "bank": "icici", "accountTail": "7890", "merchantRaw": "SAMPLE EMPLOYER", "reference": null, "balancePaise": 9985075},
+  {"id": "icici_credit_02", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 50000, "bank": "icici", "accountTail": "7890", "merchantRaw": "DEMO FRIEND", "reference": "400300000011", "balancePaise": null},
+  {"id": "icici_credit_03", "outcome": "PARSED", "direction": "CREDIT", "amountPaise": 225050, "bank": "icici", "accountTail": "7890", "merchantRaw": "TEST REIMBURSE", "reference": "400300000012", "balancePaise": 10260125},
+  {"id": "icici_credit_neg", "outcome": "IGNORED", "categoryHint": "otp"},
+  {"id": "icici_card_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 159900, "bank": "icici", "accountTail": "8901", "merchantRaw": "ALPHA CINEMA", "reference": null, "balancePaise": null},
+  {"id": "icici_card_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 42550, "bank": "icici", "accountTail": "8901", "merchantRaw": "DEMO CAFE", "reference": null, "balancePaise": null},
+  {"id": "icici_card_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 789000, "bank": "icici", "accountTail": "8901", "merchantRaw": "SAMPLE TRAVEL", "reference": null, "balancePaise": null},
+  {"id": "icici_card_neg", "outcome": "IGNORED", "categoryHint": "promo"},
+  {"id": "icici_through_01", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 50000, "bank": "icici", "accountTail": null, "merchantRaw": "UPI-demo@upi", "reference": "400300000031", "balancePaise": null},
+  {"id": "icici_through_02", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 120050, "bank": "icici", "accountTail": "7890", "merchantRaw": "UPI-SAMPLE", "reference": "400300000032", "balancePaise": null},
+  {"id": "icici_through_03", "outcome": "PARSED", "direction": "DEBIT", "amountPaise": 8000, "bank": "icici", "accountTail": null, "merchantRaw": "UPI-MOCK", "reference": "400300000033", "balancePaise": null},
+  {"id": "icici_through_neg", "outcome": "IGNORED", "categoryHint": "declined"}
+]
